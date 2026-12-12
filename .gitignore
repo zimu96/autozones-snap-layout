@@ -1,0 +1,3 @@
+*.kwinscript
+.claude/
+.mcp.json

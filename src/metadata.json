@@ -1,0 +1,29 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "zimu96"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "Zones, automatic window placement, layout editor and sticky resizing",
+        "EnabledByDefault": false,
+        "Icon": "preferences-desktop-virtual",
+        "Id": "autozones",
+        "License": "GPL-3.0",
+        "Name": "AutoZones Snap Layout",
+        "ServiceTypes": [
+            "KWin/Script"
+        ],
+        "Version": "1.0.0",
+        "Website": "https://github.com/zimu96/autozones-snap-layout",
+        "BugReportUrl": "https://github.com/zimu96/autozones-snap-layout/issues"
+    },
+    "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
+    "X-KDE-PluginKeyword": "autozones",
+    "X-Plasma-API": "declarativescript",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-APIX": "javascript",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

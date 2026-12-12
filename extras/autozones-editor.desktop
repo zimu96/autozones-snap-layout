@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=AutoZones Snap Layout - editor dei layout
+Icon=view-grid
+NoDisplay=true
+MimeType=x-scheme-handler/autozones;
+Exec=sh -c "dbus-send --session --type=method_call --dest=org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component.invokeShortcut 'string:AutoZones: Edit layouts (visual)'" %u

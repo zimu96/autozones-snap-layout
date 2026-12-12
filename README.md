@@ -1,0 +1,55 @@
+# AutoZones Snap Layout
+
+A KWin script for KDE Plasma 6 (Wayland): draw your own zones, and let new windows arrange themselves in them.
+
+![Visual layout editor](media/editor.png)
+
+## Features
+
+- **Zones and zone selector**: drag a window to the top of the screen, or over a zone indicator, to snap it.
+- **Automatic placement**: a new window is centred when it is alone, and shares the screen following the selected layout when there are others. Closing or minimising a window rearranges the rest. Each monitor can use its own layout.
+- **Automatic layout switch** (off by default): 2 windows use a layout with 2 zones, 3 windows one with 3 zones, and so on, choosing only among your own layouts. Which layouts take part is set in the editor.
+- **Visual layout editor**: no JSON needed, draw the zones with the mouse. The text form is still there to share layouts.
+- **Centred windows** with a configurable size.
+- **Sticky resize**: windows that touch are resized together.
+- What happens to a window dropped by hand outside the zones is configurable.
+
+Some settings are currently labelled in Italian.
+
+## Install
+
+Download the `.kwinscript` file, then:
+
+```bash
+kpackagetool6 --type=KWin/Script -i autozones-1.0.0.kwinscript
+```
+
+Enable **AutoZones Snap Layout** in *System Settings → Window Management → KWin Scripts*.
+
+Disable other tiling, snapping or centring scripts first, so they do not move the same windows.
+
+## Layout editor
+
+Press **Ctrl+Alt+L**.
+
+The settings page also has an "open the editor" link. It needs a small desktop file, which a KWin script cannot install by itself. From a clone of this repository:
+
+```bash
+make editor-button
+```
+
+## Build
+
+```bash
+make build
+```
+
+## Credits and license
+
+GPL-3.0, see [LICENSE.md](LICENSE.md).
+
+This is a modified version (2026) of [KZones](https://github.com/gerritdevriese/kzones) by Gerrit Devriese, GPL-3.0.
+The sticky resize feature is a port of *Sticky Window Snapping* by Toni Dietze, GPL-2.0-or-later, see [LICENSE-sticky-gpl-2.0.txt](LICENSE-sticky-gpl-2.0.txt).
+The centring of new windows follows the behaviour of the *Center New Windows* script.
+
+This project is independent and not endorsed by those authors.

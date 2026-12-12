@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+    <kcfgfile name="" />
+    <group name="">
+
+        <!-- General -->
+        <entry name="enableZoneSelector" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="zoneSelectorTriggerDistance" type="Int">
+            <default>1</default>
+        </entry>
+
+        <entry name="enableZoneOverlay" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="zoneOverlayShowWhen" type="Int">
+            <default>0</default>
+        </entry>
+
+        <entry name="zoneOverlayHighlightTarget" type="Int">
+            <default>0</default>
+        </entry>
+
+        <entry name="zoneOverlayIndicatorDisplay" type="Int">
+            <default>0</default>
+        </entry>
+
+        <entry name="enableEdgeSnapping" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <entry name="edgeSnappingTriggerDistance" type="Int">
+            <default>1</default>
+        </entry>
+
+        <entry name="rememberWindowGeometries" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="trackLayoutPerScreen" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <entry name="trackLayoutPerDesktop" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <entry name="autoSnapAllNew" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <entry name="centerNewWindows" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="restoreMaximized" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="arrangeOnRestore" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="stickyEnabled" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="stickyIgnoreMaximized" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="stickyIgnoreMinimized" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <entry name="stickyIgnoreShaded" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="stickyIgnoreOtherDesktops" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="stickyIgnoreScreenBorder" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="stickyLiveUpdate" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="stickyShakeEnabled" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="stickyOpacitySnapped" type="Int">
+            <default>80</default>
+        </entry>
+
+        <entry name="stickyOpacityOthers" type="Int">
+            <default>20</default>
+        </entry>
+
+        <entry name="stickyShakeThreshold" type="Int">
+            <default>200</default>
+        </entry>
+
+        <entry name="stickyShakeTurns" type="Int">
+            <default>4</default>
+        </entry>
+
+        <entry name="stickyThreshold" type="Int">
+            <default>0</default>
+        </entry>
+
+        <entry name="stickyOffsetX" type="Int">
+            <default>0</default>
+        </entry>
+
+        <entry name="stickyOffsetY" type="Int">
+            <default>0</default>
+        </entry>
+
+        <entry name="autoSwitchLayout" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <entry name="dropNudge" type="Int">
+            <default>150</default>
+        </entry>
+
+        <entry name="dropMode" type="Int">
+            <default>1</default>
+        </entry>
+
+        <entry name="centerSizeMode" type="Int">
+            <default>1</default>
+        </entry>
+
+        <entry name="centerWidth" type="Int">
+            <default>59</default>
+        </entry>
+
+        <entry name="centerHeight" type="Int">
+            <default>89</default>
+        </entry>
+
+        <entry name="centerExcludedApps" type="String">
+            <default></default>
+        </entry>
+
+        <entry name="showOsdMessages" type="Bool">
+            <default>true</default>
+        </entry>
+
+        <entry name="fadeWindowsWhileMoving" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <!-- Layouts -->
+
+        <entry name="layoutsJson" type="String">
+            <default>
+                [
+    {
+        &quot;name&quot;: &quot;Priority Grid&quot;,
+        &quot;padding&quot;: 0,
+        &quot;zones&quot;: [
+            {
+                &quot;x&quot;: 0,
+                &quot;y&quot;: 0,
+                &quot;height&quot;: 100,
+                &quot;width&quot;: 25
+            },
+            {
+                &quot;x&quot;: 25,
+                &quot;y&quot;: 0,
+                &quot;height&quot;: 100,
+                &quot;width&quot;: 50
+            },
+            {
+                &quot;x&quot;: 75,
+                &quot;y&quot;: 0,
+                &quot;height&quot;: 100,
+                &quot;width&quot;: 25
+            }
+        ]
+    },
+    {
+        &quot;name&quot;: &quot;Quadrant Grid&quot;,
+        &quot;zones&quot;: [
+            {
+                &quot;x&quot;: 0,
+                &quot;y&quot;: 0,
+                &quot;height&quot;: 50,
+                &quot;width&quot;: 50
+            },
+            {
+                &quot;x&quot;: 0,
+                &quot;y&quot;: 50,
+                &quot;height&quot;: 50,
+                &quot;width&quot;: 50
+            },
+            {
+                &quot;x&quot;: 50,
+                &quot;y&quot;: 50,
+                &quot;height&quot;: 50,
+                &quot;width&quot;: 50
+            },
+            {
+                &quot;x&quot;: 50,
+                &quot;y&quot;: 0,
+                &quot;height&quot;: 50,
+                &quot;width&quot;: 50
+            }
+        ]
+    }
+]
+            </default>
+        </entry>
+
+        <!-- Filters -->
+
+        <entry name="filterMode" type="Int">
+            <default>0</default>
+        </entry>
+
+        <entry name="filterList" type="String">
+            <default></default>
+        </entry>
+
+        <!-- Advanced -->
+
+        <entry name="pollingRate" type="Int">
+            <default>100</default>
+        </entry>
+
+        <entry name="enableDebugLogging" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <entry name="enableDebugOverlay" type="Bool">
+            <default>false</default>
+        </entry>
+
+    </group>
+</kcfg>
