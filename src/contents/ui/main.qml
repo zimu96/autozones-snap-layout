@@ -902,6 +902,20 @@ Item {
         relayoutTimer.restart();
     }
 
+    // undo the fading done while a window is moved
+    function restoreOpacity() {
+        for (let i = 0; i < Workspace.stackingOrder.length; i++) {
+            const window = Workspace.stackingOrder[i];
+            if (window.previousOpacity > 0) {
+                window.opacity = window.previousOpacity;
+                window.previousOpacity = 0;
+            }
+        }
+    }
+
+    // also when the script is switched off in the middle of a move
+    Component.onDestruction: restoreOpacity()
+
     function connectSignals(client) {
         function onInteractiveMoveResizeStarted() {
             client.startScreen = client.output.name;
@@ -917,9 +931,12 @@ Item {
                     if (config.fadeWindowsWhileMoving) {
                         for (let i = 0; i < Workspace.stackingOrder.length; i++) {
                             const client = Workspace.stackingOrder[i];
-                            client.previousOpacity = client.opacity;
                             if (client.move || !client.normalWindow)
                                 continue;
+
+                            // never save an already faded value: the window would stay transparent
+                            if (!(client.previousOpacity > 0))
+                                client.previousOpacity = client.opacity;
 
                             client.opacity = 0.5;
                         }
@@ -958,12 +975,7 @@ Item {
 
         function onInteractiveMoveResizeFinished() {
             Utils.log("Interactive move/resize finished for client " + client.resourceClass.toString());
-            if (config.fadeWindowsWhileMoving) {
-                for (let i = 0; i < Workspace.stackingOrder.length; i++) {
-                    const client = Workspace.stackingOrder[i];
-                    client.opacity = client.previousOpacity || 1;
-                }
-            }
+            restoreOpacity();
             if (moving) {
                 if (moved && canAutoPlace(client)) {
                     client.dragged = Math.hypot(Workspace.cursorPos.x - client.startCursor.x, Workspace.cursorPos.y - client.startCursor.y);
@@ -1176,7 +1188,7 @@ Item {
             matchZone(Workspace.stackingOrder[i]);
             connectSignals(Workspace.stackingOrder[i]);
         }
-        console.info("AutoZones Snap Layout: build tasto caricata");
+        console.info("AutoZones Snap Layout: 1.0.1 caricata");
         Utils.log("Everything loaded successfully");
     }
 
@@ -1534,6 +1546,10 @@ Item {
         }
 
         function onWindowRemoved(client) {
+            // closed while being dragged: its move never finishes
+            if (client.move)
+                restoreOpacity();
+
             if (client.normalWindow && !client.transient)
                 scheduleRelayout(client.output);
 
