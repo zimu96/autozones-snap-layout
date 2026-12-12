@@ -2,7 +2,21 @@
 
 A KWin script for KDE Plasma 6 (Wayland): draw your own zones, and let new windows arrange themselves in them.
 
-![Visual layout editor](media/editor.png)
+![Visual layout editor](media/1-layout-editor.png)
+
+## Screenshots
+
+Pictures made from the plugin's own components, with example layouts and windows.
+
+| Zone selector | Zone indicators |
+|---|---|
+| ![Zone selector](media/2-zone-selector.png) | ![Zone indicators](media/3-zone-overlay.png) |
+
+![Automatic placement (illustration)](media/4-automatic-placement.png)
+
+| General settings | Sticky windows settings |
+|---|---|
+| ![General settings](media/5-settings-general.png) | ![Sticky windows settings](media/6-settings-sticky-windows.png) |
 
 ## Features
 
@@ -18,7 +32,7 @@ The interface is in English and switches to Italian on an Italian system (settin
 
 ## Install
 
-Download the `.kwinscript` file, then:
+Download `autozones-1.1.0.kwinscript` from the [latest release](https://github.com/zimu96/autozones-snap-layout/releases/latest), then:
 
 ```bash
 kpackagetool6 --type=KWin/Script -i autozones-1.1.0.kwinscript
@@ -30,13 +44,13 @@ Disable other tiling, snapping or centring scripts first, so they do not move th
 
 ## Layout editor
 
-Press **Ctrl+Alt+L**.
-
-The settings page also has an "open the editor" link. It needs a small desktop file, which a KWin script cannot install by itself. From a clone of this repository:
+Open it from the settings page of the script, with the "Open the layout editor" link. That link needs a small desktop file, which a KWin script cannot install by itself. From a clone of this repository:
 
 ```bash
 make editor-button
 ```
+
+Without it, use the "AutoZones: Edit layouts (visual)" shortcut: it is Ctrl+Alt+L unless another script already took that key, and you can change it in *System Settings → Shortcuts*.
 
 ## Build
 
