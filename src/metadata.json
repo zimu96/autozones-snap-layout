@@ -16,7 +16,7 @@
         "ServiceTypes": [
             "KWin/Script"
         ],
-        "Version": "1.0.1",
+        "Version": "1.0.2",
         "Website": "https://github.com/zimu96/autozones-snap-layout",
         "BugReportUrl": "https://github.com/zimu96/autozones-snap-layout/issues"
     },

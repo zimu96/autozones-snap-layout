@@ -21,7 +21,7 @@ Some settings are currently labelled in Italian.
 Download the `.kwinscript` file, then:
 
 ```bash
-kpackagetool6 --type=KWin/Script -i autozones-1.0.1.kwinscript
+kpackagetool6 --type=KWin/Script -i autozones-1.0.2.kwinscript
 ```
 
 Enable **AutoZones Snap Layout** in *System Settings → Window Management → KWin Scripts*.

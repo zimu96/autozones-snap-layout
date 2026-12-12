@@ -913,8 +913,26 @@ Item {
         }
     }
 
-    // also when the script is switched off in the middle of a move
-    Component.onDestruction: restoreOpacity()
+    // KWin keeps calling the handlers of a script that has been switched off: they would fade
+    // the windows and then fail before making them solid again. Disconnect all of them.
+    property var links: []
+
+    function link(signal, handler) {
+        signal.connect(handler);
+        links.push([signal, handler]);
+    }
+
+    Component.onDestruction: {
+        links.forEach(([signal, handler]) => {
+            try {
+                signal.disconnect(handler);
+            } catch (error) {
+                // the window is already gone
+            }
+        });
+        console.info("AutoZones Snap Layout: spento, staccati " + links.length + " collegamenti");
+        restoreOpacity();
+    }
 
     function connectSignals(client) {
         function onInteractiveMoveResizeStarted() {
@@ -1036,11 +1054,11 @@ Item {
             return ;
 
         Utils.log("Connecting signals for client " + client.resourceClass.toString());
-        client.onInteractiveMoveResizeStarted.connect(onInteractiveMoveResizeStarted);
-        client.onInteractiveMoveResizeStepped.connect(onInteractiveMoveResizeStepped);
-        client.onInteractiveMoveResizeFinished.connect(onInteractiveMoveResizeFinished);
-        client.onFullScreenChanged.connect(onFullScreenChanged);
-        client.minimizedChanged.connect(() => {
+        link(client.interactiveMoveResizeStarted, onInteractiveMoveResizeStarted);
+        link(client.interactiveMoveResizeStepped, onInteractiveMoveResizeStepped);
+        link(client.interactiveMoveResizeFinished, onInteractiveMoveResizeFinished);
+        link(client.fullScreenChanged, onFullScreenChanged);
+        link(client.minimizedChanged, () => {
             if (!client.normalWindow)
                 return;
 
@@ -1052,7 +1070,7 @@ Item {
                 scheduleRelayout(client.output);
             }
         });
-        client.maximizedChanged.connect(() => {
+        link(client.maximizedChanged, () => {
             if (!client.normalWindow)
                 return;
 
@@ -1188,7 +1206,7 @@ Item {
             matchZone(Workspace.stackingOrder[i]);
             connectSignals(Workspace.stackingOrder[i]);
         }
-        console.info("AutoZones Snap Layout: 1.0.1 caricata");
+        console.info("AutoZones Snap Layout: 1.0.2 caricata");
         Utils.log("Everything loaded successfully");
     }
 

@@ -44,9 +44,9 @@ Item {
         if (!client || client.specialWindow)
             return;
 
-        client.interactiveMoveResizeStarted.connect(() => interactiveMoveResizeStarted(client));
-        client.interactiveMoveResizeStepped.connect((rect) => interactiveMoveResizeStepped(client, rect));
-        client.interactiveMoveResizeFinished.connect(() => interactiveMoveResizeFinished(client));
+        link(client.interactiveMoveResizeStarted, () => interactiveMoveResizeStarted(client));
+        link(client.interactiveMoveResizeStepped, (rect) => interactiveMoveResizeStepped(client, rect));
+        link(client.interactiveMoveResizeFinished, () => interactiveMoveResizeFinished(client));
     }
 
     function onCurrentDesktop(w) {
@@ -356,6 +356,22 @@ Item {
             return true;
         }
     }
+
+    // see main.qml: a switched off script must not stay connected to the windows
+    property var links: []
+
+    function link(signal, handler) {
+        signal.connect(handler);
+        links.push([signal, handler]);
+    }
+
+    Component.onDestruction: links.forEach(([signal, handler]) => {
+        try {
+            signal.disconnect(handler);
+        } catch (error) {
+            // the window is already gone
+        }
+    })
 
     Component.onCompleted: {
         loadConfig();

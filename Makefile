@@ -1,5 +1,5 @@
 SCRIPT_NAME := autozones
-VERSION := 1.0.1
+VERSION := 1.0.2
 PKGFILE := $(SCRIPT_NAME)-$(VERSION).kwinscript
 SRC_DIR := src
 SESSION_WIDTH := 1920
