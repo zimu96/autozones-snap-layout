@@ -1,0 +1,251 @@
+msgid ""
+msgstr ""
+"Language: it\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "General"
+msgstr "Generale"
+
+msgid "Enable Zone Selector"
+msgstr "Attiva il selettore delle zone"
+
+msgid "The zone selector is a small widget that appears when you drag a window to the top of the screen. It allows you to snap the window to a zone regardless of the current layout."
+msgstr "Il selettore delle zone è un piccolo riquadro che compare quando trascini una finestra in cima allo schermo. Permette di agganciare la finestra a una zona di qualsiasi layout."
+
+msgid "Close"
+msgstr "Vicino"
+
+msgid "Medium"
+msgstr "Media"
+
+msgid "Far"
+msgstr "Lontano"
+
+msgid "Trigger distance "
+msgstr "Distanza di attivazione "
+
+msgid "Trigger distance"
+msgstr "Distanza di attivazione"
+
+msgid "Enable Zone Overlay"
+msgstr "Attiva i riquadri delle zone"
+
+msgid "The zone overlay is a fullscreen overlay that appears when you move a window. It shows all zones from the current layout and the window will snap to the zone you drop it on."
+msgstr "I riquadri delle zone compaiono a tutto schermo quando sposti una finestra. Mostrano le zone del layout attuale e la finestra si aggancia alla zona su cui la lasci."
+
+msgid "Show overlay when"
+msgstr "Mostra le zone quando"
+
+msgid "I start moving a window"
+msgstr "inizio a spostare una finestra"
+
+msgid "I press the toggle overlay shortcut"
+msgstr "premo la scorciatoia delle zone"
+
+msgid "Highlight zone when"
+msgstr "Evidenzia la zona quando"
+
+msgid "My cursor is above the zone indicator"
+msgstr "il puntatore è sopra il riquadro indicatore"
+
+msgid "My cursor is anywhere in the zone"
+msgstr "il puntatore è ovunque nella zona"
+
+msgid "Indicator Display"
+msgstr "Zone mostrate"
+
+msgid "All zones"
+msgstr "Tutte le zone"
+
+msgid "Only target zone"
+msgstr "Solo la zona di destinazione"
+
+msgid "Enable Edge Snapping"
+msgstr "Attiva l'aggancio ai bordi"
+
+msgid "Edge Snapping allows you to snap windows to zones by dragging them to the edge of the screen. Make sure to disable the default edge snapping functionality before enabling this."
+msgstr "L'aggancio ai bordi porta le finestre nelle zone trascinandole al bordo dello schermo. Prima di attivarlo disattiva quello predefinito di KDE."
+
+msgid "Behaviour"
+msgstr "Comportamento"
+
+msgid "Remember and restore window geometries"
+msgstr "Ricorda e ripristina posizione e grandezza delle finestre"
+
+msgid "Track active layout per screen"
+msgstr "Un layout diverso per ogni schermo"
+
+msgid "Track active layout per virtual desktop"
+msgstr "Un layout diverso per ogni desktop virtuale"
+
+msgid "Display OSD messages"
+msgstr "Mostra i messaggi a schermo"
+
+msgid "Fade windows while moving"
+msgstr "Sfuma le altre finestre durante lo spostamento"
+
+msgid "Layouts"
+msgstr "Layout"
+
+msgid "Filters"
+msgstr "Filtri"
+
+msgid "Filtering"
+msgstr "Filtro"
+
+msgid "Choose a filter mode and enter the window classes you wish to include or exclude, seperated by a new line."
+msgstr "Scegli il tipo di filtro e scrivi le classi delle finestre da includere o escludere, una per riga."
+
+msgid "Mode"
+msgstr "Tipo"
+
+msgid "Include"
+msgstr "Includi"
+
+msgid "Exclude"
+msgstr "Escludi"
+
+msgid "Filter"
+msgstr "Filtro"
+
+msgid "Enter window classes you wish to include/exclude (seperated by a new line)"
+msgstr "Classi delle finestre da includere o escludere (una per riga)"
+
+msgid "Shortcuts"
+msgstr "Scorciatoie"
+
+msgid "Advanced"
+msgstr "Avanzate"
+
+msgid "Performance"
+msgstr "Prestazioni"
+
+msgid "Speed of which the zone checking is done"
+msgstr "Frequenza del controllo delle zone"
+
+msgid "Polling rate"
+msgstr "Intervallo di controllo"
+
+msgid "Debugging"
+msgstr "Diagnostica"
+
+msgid "Enable logging"
+msgstr "Scrivi il registro"
+
+msgid "Enable debug overlay"
+msgstr "Mostra le informazioni di diagnostica"
+
+msgid "<a href=\"https://github.com/zimu96/autozones-snap-layout\">Visit the Github page</a>"
+msgstr "<a href=\"https://github.com/zimu96/autozones-snap-layout\">Apri la pagina GitHub</a>"
+
+msgid "Disable/enable the script to apply changes"
+msgstr "Disattiva e riattiva lo script per applicare le modifiche"
+
+msgid "Switch layout automatically based on the number of windows (2 windows: a 2-zone layout, 3: a 3-zone one...). Choose which layouts to use in the editor."
+msgstr "Cambia layout da solo in base al numero di finestre (2 finestre: layout a 2, 3: layout a 3...). Quali layout usare si sceglie nell'editor."
+
+msgid "Automatically snap new windows (choose for each layout in the editor, Ctrl+Alt+L)"
+msgstr "Snap automatico delle nuove finestre (per ogni layout si sceglie nell'editor, Ctrl+Alt+L)"
+
+msgid "Centre new windows (when alone on the screen, or without automatic snapping)"
+msgstr "Centra le nuove finestre (quando sono sole sullo schermo, o senza snap automatico)"
+
+msgid "A window that was maximized is maximized again when left alone"
+msgstr "Quando resta sola, una finestra che era ingrandita torna ingrandita"
+
+msgid "Also arrange windows restored from minimized, like new ones"
+msgstr "Disponi anche le finestre riaperte da icona, come quelle nuove"
+
+msgid "Window dragged and dropped outside the zones (if it goes off screen it follows the layout, or is centred if alone):"
+msgstr "Finestra trascinata e lasciata fuori dalle zone (se esce dallo schermo segue il layout, o va al centro se è sola):"
+
+msgid "Leave it where it is"
+msgstr "Lasciala dov'è"
+
+msgid "Moved slightly it goes back; moved far it stays where you drop it"
+msgstr "Spostata di poco torna dov'era; di tanto resta dove la lasci"
+
+msgid "Always tidy it (layout, or centred if alone)"
+msgstr "Sistemala sempre (layout, o al centro se è sola)"
+
+msgid "Small move: less than "
+msgstr "Spostamento piccolo: meno di "
+
+msgid "Size of the centred window (Ctrl+Alt+S saves the size of the active window):"
+msgstr "Grandezza della finestra al centro (Ctrl+Alt+S salva quella della finestra attiva):"
+
+msgid "The size the window already has"
+msgstr "La grandezza che ha già la finestra"
+
+msgid "Margin all around (width and height below)"
+msgstr "Con bordo tutto intorno (larghezza e altezza sotto)"
+
+msgid "Middle column: margins left and right, full height"
+msgstr "Colonna centrale: bordi a sinistra e destra, tutta l'altezza"
+
+msgid "Width: "
+msgstr "Larghezza: "
+
+msgid "Height: "
+msgstr "Altezza: "
+
+msgid "Programs not to centre (one window class per line):"
+msgstr "Programmi da non centrare (una classe di finestra per riga):"
+
+msgid "<p align=\"center\" style=\"font-size:14pt\"><a href=\"autozones://editor\">▶ Open the layout editor</a></p>"
+msgstr "<p align=\"center\" style=\"font-size:14pt\"><a href=\"autozones://editor\">▶ Apri l'editor dei layout</a></p>"
+
+msgid "Opens immediately, no need to press Apply (if the link does nothing: Ctrl+Alt+L). Edit the layouts with the mouse in the editor, press Save and then Close. The text stays below: layouts saved by the editor apply until you change it."
+msgstr "Si apre subito, senza premere Applica (se il collegamento non fa nulla: Ctrl+Alt+L). Nell'editor modifichi i layout col mouse, premi Salva e poi Chiudi. Qui sotto resta il testo: i layout salvati dall'editor valgono finché non lo cambi."
+
+msgid "Sticky windows"
+msgstr "Finestre incollate"
+
+msgid "Resize touching windows together"
+msgstr "Ridimensiona insieme le finestre che si toccano"
+
+msgid "Leave maximized windows alone"
+msgstr "Lascia stare le finestre ingrandite"
+
+msgid "Leave minimized windows alone"
+msgstr "Lascia stare le finestre ridotte a icona"
+
+msgid "Leave shaded windows alone"
+msgstr "Lascia stare le finestre arrotolate"
+
+msgid "Leave windows on other virtual desktops alone"
+msgstr "Lascia stare le finestre degli altri desktop virtuali"
+
+msgid "Edges on the screen border do not drag other windows"
+msgstr "I bordi appoggiati al margine dello schermo non trascinano le altre"
+
+msgid "Resize the other windows while dragging"
+msgstr "Ridimensiona le altre mentre trascini"
+
+msgid "Shake the edge to cancel"
+msgstr "Scuoti il bordo per annullare"
+
+msgid "Opacity of attached windows"
+msgstr "Opacità delle finestre incollate"
+
+msgid "Opacity of other windows"
+msgstr "Opacità delle altre finestre"
+
+msgid "Maximum gap between attached edges"
+msgstr "Distanza massima tra i bordi incollati"
+
+msgid "Shake distance"
+msgstr "Ampiezza dello scuotimento"
+
+msgid "Direction changes needed to cancel"
+msgstr "Cambi di direzione per annullare"
+
+msgid "Horizontal gap between windows"
+msgstr "Spazio orizzontale tra le finestre"
+
+msgid "Vertical gap between windows"
+msgstr "Spazio verticale tra le finestre"
+
+msgid " <html><head/><body><p>To set up shortcuts for this script</p><p>Go to System Settings / Shortcuts and search for &quot;AutoZones&quot;</p></body></html>"
+msgstr " <html><head/><body><p>Per impostare le scorciatoie di questo script</p><p>vai in Impostazioni di sistema / Scorciatoie e cerca &quot;AutoZones&quot;</p></body></html>"
+

@@ -5,6 +5,7 @@ import org.kde.plasma.components as PlasmaComponents
 import org.kde.kwin
 import "../code/core.mjs" as Core
 import "../code/utils.mjs" as Utils
+import "../code/i18n.mjs" as I18n
 import "components" as Components
 
 Item {
@@ -567,7 +568,7 @@ Item {
         store.centreBase = settingsCentre();
         store.sync();
         centerOnScreen(client, client.output);
-        Utils.osd(`Centro salvato: ${width}% x ${height}%`);
+        Utils.osd(I18n.tr("Centred size saved: ", "Centro salvato: ") + `${width}% x ${height}%`);
     }
 
     // dropped by hand outside any zone. 0: leave it. Otherwise, with other windows on the screen
@@ -1206,7 +1207,7 @@ Item {
             matchZone(Workspace.stackingOrder[i]);
             connectSignals(Workspace.stackingOrder[i]);
         }
-        console.info("AutoZones Snap Layout: 1.0.2 caricata");
+        console.info("AutoZones Snap Layout: 1.1.0 caricata");
         Utils.log("Everything loaded successfully");
     }
 
@@ -1441,7 +1442,7 @@ Item {
                     saveLayouts(json);
                     currentLayout = Math.min(currentLayout, config.layouts.length - 1);
                     highlightedZone = -1;
-                    Utils.osd("Layout salvati");
+                    Utils.osd(I18n.tr("Layouts saved", "Layout salvati"));
                 }
                 onCancel: editorDialog.hide()
             }
@@ -1492,11 +1493,11 @@ Item {
         }
         onToggleZoneOverlay: {
             if (!config.enableZoneOverlay)
-                Utils.osd("Zone overlay is disabled");
+                Utils.osd(I18n.tr("Zone overlay is disabled", "I riquadri delle zone sono disattivati"));
             else if (moving)
                 showZoneOverlay = !showZoneOverlay;
             else
-                Utils.osd("The overlay can only be shown while moving a window");
+                Utils.osd(I18n.tr("The overlay can only be shown while moving a window", "Le zone si possono mostrare solo mentre sposti una finestra"));
         }
         onSwitchToNextWindowInCurrentZone: {
             switchWindowInZone(Workspace.activeWindow.zone, Workspace.activeWindow.layout);
@@ -1513,7 +1514,7 @@ Item {
                 highlightedZone = -1;
                 Utils.osd(osdLayoutName());
             } else {
-                Utils.osd(`Layout ${layout + 1} does not exist`);
+                Utils.osd(`Layout ${layout + 1} ` + I18n.tr("does not exist", "non esiste"));
             }
         }
         onMoveActiveWindowUp: {

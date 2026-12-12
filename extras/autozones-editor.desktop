@@ -1,6 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=AutoZones Snap Layout - editor dei layout
+Name=AutoZones Snap Layout - layout editor
+Name[it]=AutoZones Snap Layout - editor dei layout
 Icon=view-grid
 NoDisplay=true
 MimeType=x-scheme-handler/autozones;

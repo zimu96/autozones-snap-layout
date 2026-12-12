@@ -14,14 +14,14 @@ A KWin script for KDE Plasma 6 (Wayland): draw your own zones, and let new windo
 - **Sticky resize**: windows that touch are resized together.
 - What happens to a window dropped by hand outside the zones is configurable.
 
-Some settings are currently labelled in Italian.
+The interface is in English and switches to Italian on an Italian system (settings translations are in `po/it.po`).
 
 ## Install
 
 Download the `.kwinscript` file, then:
 
 ```bash
-kpackagetool6 --type=KWin/Script -i autozones-1.0.2.kwinscript
+kpackagetool6 --type=KWin/Script -i autozones-1.1.0.kwinscript
 ```
 
 Enable **AutoZones Snap Layout** in *System Settings → Window Management → KWin Scripts*.

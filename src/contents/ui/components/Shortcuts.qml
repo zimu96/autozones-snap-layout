@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.kwin
+import "../../code/i18n.mjs" as I18n
 
 Item {
     signal toggleLayoutEditor()
@@ -23,7 +24,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Edit layouts (visual)"
-        text: "AutoZones: Edit layouts (visual)"
+        text: "AutoZones: " + I18n.tr("Edit layouts (visual)", "Modifica i layout (visuale)")
         sequence: "Ctrl+Alt+L"
         onActivated: {
             toggleLayoutEditor();
@@ -32,7 +33,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Use active window size for centred windows"
-        text: "AutoZones: Use active window size for centred windows"
+        text: "AutoZones: " + I18n.tr("Use active window size for centred windows", "Usa la grandezza della finestra attiva per quelle al centro")
         sequence: "Ctrl+Alt+S"
         onActivated: {
             saveCenterSize();
@@ -41,7 +42,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Cycle layouts"
-        text: "AutoZones: Cycle layouts"
+        text: "AutoZones: " + I18n.tr("Cycle layouts", "Passa al layout successivo")
         sequence: "Ctrl+Alt+D"
         onActivated: {
             cycleLayouts();
@@ -50,7 +51,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Cycle layouts (reversed)"
-        text: "AutoZones: Cycle layouts (reversed)"
+        text: "AutoZones: " + I18n.tr("Cycle layouts (reversed)", "Passa al layout precedente")
         sequence: "Ctrl+Alt+Shift+D"
         onActivated: {
             cycleLayoutsReversed();
@@ -59,7 +60,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Move active window to next zone"
-        text: "AutoZones: Move active window to next zone"
+        text: "AutoZones: " + I18n.tr("Move active window to next zone", "Sposta la finestra nella zona successiva")
         sequence: "Ctrl+Alt+Right"
         onActivated: {
             moveActiveWindowToNextZone();
@@ -68,7 +69,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Move active window to previous zone"
-        text: "AutoZones: Move active window to previous zone"
+        text: "AutoZones: " + I18n.tr("Move active window to previous zone", "Sposta la finestra nella zona precedente")
         sequence: "Ctrl+Alt+Left"
         onActivated: {
             moveActiveWindowToPreviousZone();
@@ -77,7 +78,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Toggle zone overlay"
-        text: "AutoZones: Toggle zone overlay"
+        text: "AutoZones: " + I18n.tr("Toggle zone overlay", "Mostra o nascondi le zone")
         sequence: "Ctrl+Alt+C"
         onActivated: {
             toggleZoneOverlay();
@@ -86,7 +87,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Switch to next window in current zone"
-        text: "AutoZones: Switch to next window in current zone"
+        text: "AutoZones: " + I18n.tr("Switch to next window in current zone", "Finestra successiva nella zona")
         sequence: "Ctrl+Alt+Up"
         onActivated: {
             switchToNextWindowInCurrentZone();
@@ -95,7 +96,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Switch to previous window in current zone"
-        text: "AutoZones: Switch to previous window in current zone"
+        text: "AutoZones: " + I18n.tr("Switch to previous window in current zone", "Finestra precedente nella zona")
         sequence: "Ctrl+Alt+Down"
         onActivated: {
             switchToPreviousWindowInCurrentZone();
@@ -108,7 +109,7 @@ Item {
         delegate: Item {
             ShortcutHandler {
                 name: "AutoZones: Move active window to zone " + modelData
-                text: "AutoZones: Move active window to zone " + modelData
+                text: "AutoZones: " + I18n.tr("Move active window to zone ", "Sposta la finestra nella zona ") + modelData
                 sequence: "Ctrl+Alt+Num+" + modelData
                 onActivated: {
                     moveActiveWindowToZone(modelData - 1);
@@ -125,7 +126,7 @@ Item {
         delegate: Item {
             ShortcutHandler {
                 name: "AutoZones: Activate layout " + modelData
-                text: "AutoZones: Activate layout " + modelData
+                text: "AutoZones: " + I18n.tr("Activate layout ", "Attiva il layout ") + modelData
                 sequence: "Meta+Num+" + modelData
                 onActivated: {
                     activateLayout(modelData - 1);
@@ -138,7 +139,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Move active window up"
-        text: "AutoZones: Move active window up"
+        text: "AutoZones: " + I18n.tr("Move active window up", "Sposta la finestra in alto")
         sequence: "Meta+Up"
         onActivated: {
             moveActiveWindowUp();
@@ -147,7 +148,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Move active window down"
-        text: "AutoZones: Move active window down"
+        text: "AutoZones: " + I18n.tr("Move active window down", "Sposta la finestra in basso")
         sequence: "Meta+Down"
         onActivated: {
             moveActiveWindowDown();
@@ -156,7 +157,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Move active window left"
-        text: "AutoZones: Move active window left"
+        text: "AutoZones: " + I18n.tr("Move active window left", "Sposta la finestra a sinistra")
         sequence: "Meta+Left"
         onActivated: {
             moveActiveWindowLeft();
@@ -165,7 +166,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Move active window right"
-        text: "AutoZones: Move active window right"
+        text: "AutoZones: " + I18n.tr("Move active window right", "Sposta la finestra a destra")
         sequence: "Meta+Right"
         onActivated: {
             moveActiveWindowRight();
@@ -174,7 +175,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Snap active window"
-        text: "AutoZones: Snap active window"
+        text: "AutoZones: " + I18n.tr("Snap active window", "Aggancia la finestra attiva")
         sequence: "Meta+Shift+Space"
         onActivated: {
             snapActiveWindow();
@@ -183,7 +184,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Snap all windows"
-        text: "AutoZones: Snap all windows"
+        text: "AutoZones: " + I18n.tr("Snap all windows", "Aggancia tutte le finestre")
         sequence: "Meta+Space"
         onActivated: {
             snapAllWindows();
@@ -192,7 +193,7 @@ Item {
 
     ShortcutHandler {
         name: "AutoZones: Restore active window"
-        text: "AutoZones: Restore active window"
+        text: "AutoZones: " + I18n.tr("Restore active window", "Ripristina la finestra attiva")
         sequence: "Meta+Backspace"
         onActivated: {
             restoreActiveWindow();

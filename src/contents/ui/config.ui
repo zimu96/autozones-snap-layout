@@ -302,28 +302,28 @@
                     <item>
                       <widget class="QCheckBox" name="kcfg_autoSwitchLayout">
                         <property name="text">
-                          <string>Cambia layout da solo in base al numero di finestre (2 finestre: layout a 2, 3: layout a 3...). Quali layout usare si sceglie nell'editor.</string>
+                          <string>Switch layout automatically based on the number of windows (2 windows: a 2-zone layout, 3: a 3-zone one...). Choose which layouts to use in the editor.</string>
                         </property>
                       </widget>
                     </item>
                     <item>
                       <widget class="QCheckBox" name="kcfg_autoSnapAllNew">
                         <property name="text">
-                          <string>Snap automatico delle nuove finestre (per ogni layout si sceglie nell'editor, Ctrl+Alt+L)</string>
+                          <string>Automatically snap new windows (choose for each layout in the editor, Ctrl+Alt+L)</string>
                         </property>
                       </widget>
                     </item>
                     <item>
                       <widget class="QCheckBox" name="kcfg_centerNewWindows">
                         <property name="text">
-                          <string>Centra le nuove finestre (quando sono sole sullo schermo, o senza snap automatico)</string>
+                          <string>Centre new windows (when alone on the screen, or without automatic snapping)</string>
                         </property>
                       </widget>
                     </item>
                     <item>
                       <widget class="QCheckBox" name="kcfg_restoreMaximized">
                         <property name="text">
-                          <string>Quando resta sola, una finestra che era ingrandita torna ingrandita</string>
+                          <string>A window that was maximized is maximized again when left alone</string>
                         </property>
                         <property name="checked">
                           <bool>true</bool>
@@ -333,7 +333,7 @@
                     <item>
                       <widget class="QCheckBox" name="kcfg_arrangeOnRestore">
                         <property name="text">
-                          <string>Disponi anche le finestre riaperte da icona, come quelle nuove</string>
+                          <string>Also arrange windows restored from minimized, like new ones</string>
                         </property>
                         <property name="checked">
                           <bool>true</bool>
@@ -343,7 +343,7 @@
                     <item>
                       <widget class="QLabel" name="label_dropMode">
                         <property name="text">
-                          <string>Finestra trascinata e lasciata fuori dalle zone (se esce dallo schermo segue il layout, o va al centro se è sola):</string>
+                          <string>Window dragged and dropped outside the zones (if it goes off screen it follows the layout, or is centred if alone):</string>
                         </property>
                       </widget>
                     </item>
@@ -354,24 +354,24 @@
                         </property>
                         <item>
                           <property name="text">
-                            <string>Lasciala dov'è</string>
+                            <string>Leave it where it is</string>
                           </property>
                         </item>
                         <item>
                           <property name="text">
-                            <string>Spostata di poco torna dov'era; di tanto resta dove la lasci</string>
+                            <string>Moved slightly it goes back; moved far it stays where you drop it</string>
                           </property>
                         </item>
                         <item>
                           <property name="text">
-                            <string>Sistemala sempre (layout, o al centro se è sola)</string>
+                            <string>Always tidy it (layout, or centred if alone)</string>
                           </property>
                         </item>
                       </widget>
                     </item>
                     <item>
                       <widget class="QSpinBox" name="kcfg_dropNudge">
-                        <property name="prefix"><string>Spostamento piccolo: meno di </string></property>
+                        <property name="prefix"><string>Small move: less than </string></property>
                         <property name="suffix"><string> px</string></property>
                         <property name="minimum"><number>0</number></property>
                         <property name="maximum"><number>1000</number></property>
@@ -381,7 +381,7 @@
                     <item>
                       <widget class="QLabel" name="label_centerSizeMode">
                         <property name="text">
-                          <string>Grandezza della finestra al centro (Ctrl+Alt+S salva quella della finestra attiva):</string>
+                          <string>Size of the centred window (Ctrl+Alt+S saves the size of the active window):</string>
                         </property>
                       </widget>
                     </item>
@@ -389,17 +389,17 @@
                       <widget class="QComboBox" name="kcfg_centerSizeMode">
                         <item>
                           <property name="text">
-                            <string>La grandezza che ha già la finestra</string>
+                            <string>The size the window already has</string>
                           </property>
                         </item>
                         <item>
                           <property name="text">
-                            <string>Con bordo tutto intorno (larghezza e altezza sotto)</string>
+                            <string>Margin all around (width and height below)</string>
                           </property>
                         </item>
                         <item>
                           <property name="text">
-                            <string>Colonna centrale: bordi a sinistra e destra, tutta l'altezza</string>
+                            <string>Middle column: margins left and right, full height</string>
                           </property>
                         </item>
                       </widget>
@@ -407,7 +407,7 @@
                     <item>
                       <widget class="QSpinBox" name="kcfg_centerWidth">
                         <property name="prefix">
-                          <string>Larghezza: </string>
+                          <string>Width: </string>
                         </property>
                         <property name="suffix">
                           <string>%</string>
@@ -423,7 +423,7 @@
                     <item>
                       <widget class="QSpinBox" name="kcfg_centerHeight">
                         <property name="prefix">
-                          <string>Altezza: </string>
+                          <string>Height: </string>
                         </property>
                         <property name="suffix">
                           <string>%</string>
@@ -439,7 +439,7 @@
                     <item>
                       <widget class="QLabel" name="label_centerExcludedApps">
                         <property name="text">
-                          <string>Programmi da non centrare (una classe di finestra per riga):</string>
+                          <string>Programs not to centre (one window class per line):</string>
                         </property>
                       </widget>
                     </item>
@@ -511,7 +511,7 @@
                     <item>
                       <widget class="QLabel" name="label_openEditor">
                         <property name="text">
-                          <string>&lt;p align="center" style="font-size:14pt"&gt;&lt;a href="autozones://editor"&gt;&#9654;&#160;Apri l'editor dei layout&lt;/a&gt;&lt;/p&gt;</string>
+                          <string>&lt;p align="center" style="font-size:14pt"&gt;&lt;a href="autozones://editor"&gt;▶ Open the layout editor&lt;/a&gt;&lt;/p&gt;</string>
                         </property>
                         <property name="textFormat">
                           <enum>Qt::TextFormat::RichText</enum>
@@ -527,7 +527,7 @@
                     <item>
                       <widget class="QLabel" name="label_layoutEditor">
                         <property name="text">
-                          <string>Si apre subito, senza premere Applica (se il collegamento non fa nulla: Ctrl+Alt+L). Nell'editor modifichi i layout col mouse, premi Salva e poi Chiudi. Qui sotto resta il testo: i layout salvati dall'editor valgono finché non lo cambi.</string>
+                          <string>Opens immediately, no need to press Apply (if the link does nothing: Ctrl+Alt+L). Edit the layouts with the mouse in the editor, press Save and then Close. The text stays below: layouts saved by the editor apply until you change it.</string>
                         </property>
                         <property name="wordWrap">
                           <bool>true</bool>
@@ -662,15 +662,15 @@
             </layout>
           </widget>
           <widget class="QWidget" name="tab_sticky">
-            <attribute name="title"><string>Finestre incollate</string></attribute>
+            <attribute name="title"><string>Sticky windows</string></attribute>
             <layout class="QVBoxLayout" name="layout_stickyTab">
               <item>
                 <widget class="QGroupBox" name="kcfg_stickyEnabled">
-                  <property name="title"><string>Ridimensiona insieme le finestre che si toccano</string></property>
+                  <property name="title"><string>Resize touching windows together</string></property>
                   <property name="checkable"><bool>true</bool></property>
                   <property name="checked"><bool>true</bool></property>
                   <layout class="QVBoxLayout" name="layout_sticky">
-                    <item><widget class="QCheckBox" name="kcfg_stickyIgnoreMaximized"><property name="text"><string>Lascia stare le finestre ingrandite</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyIgnoreMinimized"><property name="text"><string>Lascia stare le finestre ridotte a icona</string></property><property name="checked"><bool>false</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyIgnoreShaded"><property name="text"><string>Lascia stare le finestre arrotolate</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyIgnoreOtherDesktops"><property name="text"><string>Lascia stare le finestre degli altri desktop virtuali</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyIgnoreScreenBorder"><property name="text"><string>I bordi appoggiati al margine dello schermo non trascinano le altre</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyLiveUpdate"><property name="text"><string>Ridimensiona le altre mentre trascini</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyShakeEnabled"><property name="text"><string>Scuoti il bordo per annullare</string></property><property name="checked"><bool>true</bool></property></widget></item><item><layout class="QFormLayout" name="form_sticky"><item row="0" column="0"><widget class="QLabel" name="label_stickyOpacitySnapped"><property name="text"><string>Opacità delle finestre incollate</string></property></widget></item><item row="0" column="1"><widget class="QSpinBox" name="kcfg_stickyOpacitySnapped"><property name="suffix"><string> %</string></property><property name="minimum"><number>1</number></property><property name="maximum"><number>100</number></property><property name="value"><number>80</number></property></widget></item><item row="1" column="0"><widget class="QLabel" name="label_stickyOpacityOthers"><property name="text"><string>Opacità delle altre finestre</string></property></widget></item><item row="1" column="1"><widget class="QSpinBox" name="kcfg_stickyOpacityOthers"><property name="suffix"><string> %</string></property><property name="minimum"><number>1</number></property><property name="maximum"><number>100</number></property><property name="value"><number>20</number></property></widget></item><item row="2" column="0"><widget class="QLabel" name="label_stickyThreshold"><property name="text"><string>Distanza massima tra i bordi incollati</string></property></widget></item><item row="2" column="1"><widget class="QSpinBox" name="kcfg_stickyThreshold"><property name="suffix"><string> px</string></property><property name="minimum"><number>0</number></property><property name="maximum"><number>200</number></property><property name="value"><number>0</number></property></widget></item><item row="3" column="0"><widget class="QLabel" name="label_stickyShakeThreshold"><property name="text"><string>Ampiezza dello scuotimento</string></property></widget></item><item row="3" column="1"><widget class="QSpinBox" name="kcfg_stickyShakeThreshold"><property name="suffix"><string> px</string></property><property name="minimum"><number>10</number></property><property name="maximum"><number>2000</number></property><property name="value"><number>200</number></property></widget></item><item row="4" column="0"><widget class="QLabel" name="label_stickyShakeTurns"><property name="text"><string>Cambi di direzione per annullare</string></property></widget></item><item row="4" column="1"><widget class="QSpinBox" name="kcfg_stickyShakeTurns"><property name="suffix"><string></string></property><property name="minimum"><number>1</number></property><property name="maximum"><number>20</number></property><property name="value"><number>4</number></property></widget></item><item row="5" column="0"><widget class="QLabel" name="label_stickyOffsetX"><property name="text"><string>Spazio orizzontale tra le finestre</string></property></widget></item><item row="5" column="1"><widget class="QSpinBox" name="kcfg_stickyOffsetX"><property name="suffix"><string> px</string></property><property name="minimum"><number>-200</number></property><property name="maximum"><number>200</number></property><property name="value"><number>0</number></property></widget></item><item row="6" column="0"><widget class="QLabel" name="label_stickyOffsetY"><property name="text"><string>Spazio verticale tra le finestre</string></property></widget></item><item row="6" column="1"><widget class="QSpinBox" name="kcfg_stickyOffsetY"><property name="suffix"><string> px</string></property><property name="minimum"><number>-200</number></property><property name="maximum"><number>200</number></property><property name="value"><number>0</number></property></widget></item></layout></item>
+                    <item><widget class="QCheckBox" name="kcfg_stickyIgnoreMaximized"><property name="text"><string>Leave maximized windows alone</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyIgnoreMinimized"><property name="text"><string>Leave minimized windows alone</string></property><property name="checked"><bool>false</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyIgnoreShaded"><property name="text"><string>Leave shaded windows alone</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyIgnoreOtherDesktops"><property name="text"><string>Leave windows on other virtual desktops alone</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyIgnoreScreenBorder"><property name="text"><string>Edges on the screen border do not drag other windows</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyLiveUpdate"><property name="text"><string>Resize the other windows while dragging</string></property><property name="checked"><bool>true</bool></property></widget></item><item><widget class="QCheckBox" name="kcfg_stickyShakeEnabled"><property name="text"><string>Shake the edge to cancel</string></property><property name="checked"><bool>true</bool></property></widget></item><item><layout class="QFormLayout" name="form_sticky"><item row="0" column="0"><widget class="QLabel" name="label_stickyOpacitySnapped"><property name="text"><string>Opacity of attached windows</string></property></widget></item><item row="0" column="1"><widget class="QSpinBox" name="kcfg_stickyOpacitySnapped"><property name="suffix"><string> %</string></property><property name="minimum"><number>1</number></property><property name="maximum"><number>100</number></property><property name="value"><number>80</number></property></widget></item><item row="1" column="0"><widget class="QLabel" name="label_stickyOpacityOthers"><property name="text"><string>Opacity of other windows</string></property></widget></item><item row="1" column="1"><widget class="QSpinBox" name="kcfg_stickyOpacityOthers"><property name="suffix"><string> %</string></property><property name="minimum"><number>1</number></property><property name="maximum"><number>100</number></property><property name="value"><number>20</number></property></widget></item><item row="2" column="0"><widget class="QLabel" name="label_stickyThreshold"><property name="text"><string>Maximum gap between attached edges</string></property></widget></item><item row="2" column="1"><widget class="QSpinBox" name="kcfg_stickyThreshold"><property name="suffix"><string> px</string></property><property name="minimum"><number>0</number></property><property name="maximum"><number>200</number></property><property name="value"><number>0</number></property></widget></item><item row="3" column="0"><widget class="QLabel" name="label_stickyShakeThreshold"><property name="text"><string>Shake distance</string></property></widget></item><item row="3" column="1"><widget class="QSpinBox" name="kcfg_stickyShakeThreshold"><property name="suffix"><string> px</string></property><property name="minimum"><number>10</number></property><property name="maximum"><number>2000</number></property><property name="value"><number>200</number></property></widget></item><item row="4" column="0"><widget class="QLabel" name="label_stickyShakeTurns"><property name="text"><string>Direction changes needed to cancel</string></property></widget></item><item row="4" column="1"><widget class="QSpinBox" name="kcfg_stickyShakeTurns"><property name="suffix"><string></string></property><property name="minimum"><number>1</number></property><property name="maximum"><number>20</number></property><property name="value"><number>4</number></property></widget></item><item row="5" column="0"><widget class="QLabel" name="label_stickyOffsetX"><property name="text"><string>Horizontal gap between windows</string></property></widget></item><item row="5" column="1"><widget class="QSpinBox" name="kcfg_stickyOffsetX"><property name="suffix"><string> px</string></property><property name="minimum"><number>-200</number></property><property name="maximum"><number>200</number></property><property name="value"><number>0</number></property></widget></item><item row="6" column="0"><widget class="QLabel" name="label_stickyOffsetY"><property name="text"><string>Vertical gap between windows</string></property></widget></item><item row="6" column="1"><widget class="QSpinBox" name="kcfg_stickyOffsetY"><property name="suffix"><string> px</string></property><property name="minimum"><number>-200</number></property><property name="maximum"><number>200</number></property><property name="value"><number>0</number></property></widget></item></layout></item>
                   </layout>
                 </widget>
               </item>

@@ -16,14 +16,16 @@
         "ServiceTypes": [
             "KWin/Script"
         ],
-        "Version": "1.0.2",
+        "Version": "1.1.0",
         "Website": "https://github.com/zimu96/autozones-snap-layout",
-        "BugReportUrl": "https://github.com/zimu96/autozones-snap-layout/issues"
+        "BugReportUrl": "https://github.com/zimu96/autozones-snap-layout/issues",
+        "Description[it]": "Zone, disposizione automatica delle finestre, editor dei layout e ridimensionamento incollato"
     },
     "X-KDE-ConfigModule": "kwin/effects/configs/kcm_kwin4_genericscripted",
     "X-KDE-PluginKeyword": "autozones",
     "X-Plasma-API": "declarativescript",
     "X-Plasma-API-Minimum-Version": "6.0",
     "X-Plasma-APIX": "javascript",
-    "X-Plasma-MainScript": "ui/main.qml"
+    "X-Plasma-MainScript": "ui/main.qml",
+    "X-KWin-Config-TranslationDomain": "autozones"
 }

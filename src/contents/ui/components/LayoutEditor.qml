@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.plasma.components as PlasmaComponents
+import "../../code/i18n.mjs" as I18n
 
 // Visual layout editor: zones are drawn as rectangles on a screen-shaped board.
 // Coordinates are stored as percentages (0-100) of the screen, same as layoutsJson.
@@ -120,7 +121,7 @@ Rectangle {
 
     function deleteLayout() {
         if (layouts.length <= 1) {
-            errorText = "Serve almeno un layout.";
+            errorText = I18n.tr("At least one layout is needed.", "Serve almeno un layout.");
             return;
         }
         const l = copyLayouts();
@@ -140,9 +141,9 @@ Rectangle {
     function validate() {
         for (let i = 0; i < layouts.length; i++) {
             if (!layouts[i].name || layouts[i].name.trim() === "")
-                return "Il layout " + (i + 1) + " non ha un nome.";
+                return I18n.tr("Layout ", "Il layout ") + (i + 1) + I18n.tr(" has no name.", " non ha un nome.");
             if (!layouts[i].zones || layouts[i].zones.length === 0)
-                return "Il layout \"" + layouts[i].name + "\" non ha zone.";
+                return I18n.tr("Layout \"", "Il layout \"") + layouts[i].name + I18n.tr("\" has no zones.", "\" non ha zone.");
         }
         return "";
     }
@@ -242,7 +243,7 @@ Rectangle {
                 horizontalAlignment: Text.AlignHCenter
                 color: "white"
                 font.pixelSize: 15
-                text: "+\nAggiungi layout"
+                text: I18n.tr("+\nAdd layout", "+\nAggiungi layout")
             }
 
             MouseArea {
@@ -264,7 +265,7 @@ Rectangle {
         PlasmaComponents.Label {
             anchors.verticalCenter: parent.verticalCenter
             color: "white"
-            text: "Nome:"
+            text: I18n.tr("Name:", "Nome:")
         }
         PlasmaComponents.TextField {
             width: 240
@@ -272,37 +273,37 @@ Rectangle {
             onEditingFinished: editor.setName(text)
         }
         PlasmaComponents.Button {
-            text: "Aggiungi zona"
+            text: I18n.tr("Add zone", "Aggiungi zona")
             onClicked: editor.addZone({ "x": 25, "y": 25, "width": 50, "height": 50 })
         }
         PlasmaComponents.Button {
-            text: "Duplica layout"
+            text: I18n.tr("Duplicate layout", "Duplica layout")
             onClicked: editor.duplicateLayout()
         }
         PlasmaComponents.Button {
-            text: "Elimina layout"
+            text: I18n.tr("Delete layout", "Elimina layout")
             onClicked: editor.deleteLayout()
         }
         PlasmaComponents.Button {
-            text: "Elimina zona"
+            text: I18n.tr("Delete zone", "Elimina zona")
             enabled: editor.selected >= 0
             onClicked: editor.deleteZone()
         }
         PlasmaComponents.Button {
-            text: "Copia testo"
+            text: I18n.tr("Copy text", "Copia testo")
             onClicked: {
                 clip.text = JSON.stringify(editor.layouts, null, 2);
                 clip.selectAll();
                 clip.copy();
-                editor.errorText = "Testo dei layout copiato negli appunti.";
+                editor.errorText = I18n.tr("Layout text copied to the clipboard.", "Testo dei layout copiato negli appunti.");
             }
         }
         PlasmaComponents.Button {
-            text: "Salva"
+            text: I18n.tr("Save", "Salva")
             onClicked: editor.trySave()
         }
         PlasmaComponents.Button {
-            text: "Chiudi"
+            text: I18n.tr("Close", "Chiudi")
             onClicked: editor.cancel()
         }
     }
@@ -320,7 +321,7 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.horizontalCenterOffset: -switchBox.width / 2 - 12
         anchors.topMargin: 8
-        text: "Snap automatico delle nuove finestre con questo layout"
+        text: I18n.tr("Automatically snap new windows with this layout", "Snap automatico delle nuove finestre con questo layout")
         checked: editor.layouts.length > 0 && editor.layouts[editor.current].autoSnap !== false
         onClicked: editor.setAutoSnap(checked)
     }
@@ -331,7 +332,7 @@ Rectangle {
         anchors.verticalCenter: autoSnapBox.verticalCenter
         anchors.left: autoSnapBox.right
         anchors.leftMargin: 24
-        text: "Usa per il cambio automatico di layout"
+        text: I18n.tr("Use for automatic layout switching", "Usa per il cambio automatico di layout")
         checked: editor.layouts.length > 0 && editor.usedForSwitch(editor.layouts[editor.current])
         onClicked: editor.setAutoSwitch(checked)
     }
@@ -552,7 +553,7 @@ Rectangle {
         PlasmaComponents.Label {
             anchors.horizontalCenter: parent.horizontalCenter
             color: "white"
-            text: "Trascina sullo sfondo per creare una zona · trascina una zona per spostarla · trascina l'angolo per ridimensionarla · Canc elimina · Esc chiude · griglia " + editor.step + "%"
+            text: I18n.tr("Drag on the background to create a zone · drag a zone to move it · drag its corner to resize · Del deletes · Esc closes · grid ", "Trascina sullo sfondo per creare una zona · trascina una zona per spostarla · trascina l'angolo per ridimensionarla · Canc elimina · Esc chiude · griglia ") + editor.step + "%"
         }
     }
 }
