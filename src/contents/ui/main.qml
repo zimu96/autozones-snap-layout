@@ -1,4 +1,5 @@
 import QtQuick
+import QtCore
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents
@@ -742,8 +743,41 @@ Item {
     }
 
     // optional: the layout follows the number of windows, choosing among the user's own ones
+    // Read from the file: "Apply" in the settings saves it without telling the running script,
+    // so KWin.readConfig would keep answering with the value from before
     function autoSwitchEnabled() {
-        return String(KWin.readConfig("autoSwitchLayout", false)) === "true";
+        kwinrc.sync();
+        return String(kwinrc.value("autoSwitchLayout", "false")) === "true";
+    }
+
+    // switched off: back to the layout that was chosen by hand, unless it has been changed since
+    function restoreChosenLayout(screen) {
+        const key = layoutKey(screen);
+        const saved = beforeSwitch[key];
+        if (saved && layoutForScreen(screen) === saved.to)
+            setLayoutFor(screen, saved.from);
+
+        delete beforeSwitch[key];
+    }
+
+    property var beforeSwitch: ({})
+
+    Settings {
+        id: kwinrc
+
+        location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/kwinrc"
+        category: "Script-autozones"
+    }
+
+    function layoutKey(screen) {
+        const parts = [];
+        if (config.trackLayoutPerScreen)
+            parts.push(screen.name);
+
+        if (config.trackLayoutPerDesktop)
+            parts.push(Workspace.currentDesktop.id);
+
+        return parts.join(':');
     }
 
     // used for the automatic switch: what the editor says, otherwise only the regular ones
@@ -770,14 +804,7 @@ Item {
 
     function setLayoutFor(screen, index) {
         if (config.trackLayoutPerScreen || config.trackLayoutPerDesktop) {
-            const parts = [];
-            if (config.trackLayoutPerScreen)
-                parts.push(screen.name);
-
-            if (config.trackLayoutPerDesktop)
-                parts.push(Workspace.currentDesktop.id);
-
-            screenLayouts[parts.join(':')] = index;
+            screenLayouts[layoutKey(screen)] = index;
             if (config.trackLayoutPerScreen && screen.name !== Workspace.activeScreen.name)
                 return;
 
@@ -789,8 +816,10 @@ Item {
     // switch layout for this number of windows and put them all in it, keeping their order.
     // Returns false when the layout stays the same.
     function switchLayoutFor(screen, windows, newcomer) {
-        if (!autoSwitchEnabled())
+        if (!autoSwitchEnabled()) {
+            restoreChosenLayout(screen);
             return false;
+        }
 
         const current = layoutForScreen(screen);
         const count = windows.length + (newcomer ? 1 : 0);
@@ -798,6 +827,8 @@ Item {
         if (next === current || !snapEnabled(current))
             return false;
 
+        const key = layoutKey(screen);
+        beforeSwitch[key] = {"from": beforeSwitch[key] ? beforeSwitch[key].from : current, "to": next};
         setLayoutFor(screen, next);
         const ordered = windows.slice().sort((a, b) => (a.frameGeometry.x - b.frameGeometry.x) || (a.frameGeometry.y - b.frameGeometry.y));
         if (newcomer)
@@ -819,6 +850,9 @@ Item {
             return;
 
         const screen = onScreen || screenUnderCursor();
+        if (!autoSwitchEnabled())
+            restoreChosenLayout(screen);
+
         if (canAutoPlace(client)) {
             const open = visibleWindows(screen, client).filter((c) => canAutoPlace(c) && !c.fullScreen);
             if (open.length > 0 && switchLayoutFor(screen, open, client))
