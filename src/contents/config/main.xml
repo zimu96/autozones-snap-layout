@@ -130,6 +130,14 @@
             <default>false</default>
         </entry>
 
+        <entry name="moveToOtherScreen" type="Bool">
+            <default>false</default>
+        </entry>
+
+        <entry name="screenButton" type="Bool">
+            <default>false</default>
+        </entry>
+
         <entry name="dropNudge" type="Int">
             <default>150</default>
         </entry>

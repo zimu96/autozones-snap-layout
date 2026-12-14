@@ -288,7 +288,7 @@
                     <item>
                       <widget class="QCheckBox" name="kcfg_trackLayoutPerScreen">
                         <property name="text">
-                          <string>Track active layout per screen</string>
+                          <string>Track active layout per screen (only with two or more monitors)</string>
                         </property>
                       </widget>
                     </item>
@@ -310,6 +310,30 @@
                       <widget class="QCheckBox" name="kcfg_autoSnapAllNew">
                         <property name="text">
                           <string>Automatically snap new windows (choose for each layout in the editor, Ctrl+Alt+L)</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QCheckBox" name="kcfg_moveToOtherScreen">
+                        <property name="text">
+                          <string>When this screen is full, open new windows on another one</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QCheckBox" name="kcfg_screenButton">
+                        <property name="text">
+                          <string>Button on the title bar to send the window to the other screen, when this one has no more room</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
+                      <widget class="QLabel" name="label_screens">
+                        <property name="text">
+                          <string>The two options above work only with two or more monitors.</string>
+                        </property>
+                        <property name="wordWrap">
+                          <bool>true</bool>
                         </property>
                       </widget>
                     </item>

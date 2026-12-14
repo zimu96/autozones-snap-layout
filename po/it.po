@@ -249,3 +249,15 @@ msgstr "Spazio verticale tra le finestre"
 msgid " <html><head/><body><p>To set up shortcuts for this script</p><p>Go to System Settings / Shortcuts and search for &quot;AutoZones&quot;</p></body></html>"
 msgstr " <html><head/><body><p>Per impostare le scorciatoie di questo script</p><p>vai in Impostazioni di sistema / Scorciatoie e cerca &quot;AutoZones&quot;</p></body></html>"
 
+msgid "Track active layout per screen (only with two or more monitors)"
+msgstr "Un layout diverso per ogni schermo (solo con due o più monitor)"
+
+msgid "When this screen is full, open new windows on another one"
+msgstr "Se questo schermo è pieno, apri le nuove finestre su un altro"
+
+msgid "Button on the title bar to send the window to the other screen, when this one has no more room"
+msgstr "Bottone sulla barra del titolo per mandare la finestra sull'altro schermo, quando questo non ha più posto"
+
+msgid "The two options above work only with two or more monitors."
+msgstr "Le due opzioni qui sopra funzionano solo con due o più monitor."
+

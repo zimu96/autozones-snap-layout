@@ -690,6 +690,10 @@ Item {
 
     // a window was dragged by hand: rearrange the screen it was dropped on
     function afterDrop(client, zoneIndex, fromName) {
+        // closed right after being dropped
+        if (!client || !client.output)
+            return;
+
         const screen = client.output;
         if (fromName !== screen.name)
             Workspace.screens.forEach((s) => {
@@ -844,12 +848,110 @@ Item {
         return true;
     }
 
+    // options for two or more screens, read from the file for the same reason as above
+    function screenOption(name) {
+        kwinrc.sync();
+        return Workspace.screens.length > 1 && String(kwinrc.value(name, "false")) === "true";
+    }
+
+    // can one more window be arranged on this screen (or would it be centred on top)?
+    function hasRoom(screen, client) {
+        const others = visibleWindows(screen, client).filter((c) => canAutoPlace(c));
+        if (others.some((c) => c.fullScreen))
+            return false;
+
+        if (others.length === 0)
+            return true;
+
+        let layoutIndex = layoutForScreen(screen);
+        if (!snapEnabled(layoutIndex))
+            return false;
+
+        if (autoSwitchEnabled()) {
+            const next = layoutForCount(layoutIndex, others.length + 1);
+            if (next !== layoutIndex && config.layouts[next].zones.length > others.length)
+                return true;
+
+        }
+        const zones = config.layouts[layoutIndex].zones.length;
+        const taken = others.map((c) => occupiedZone(c, screen, layoutIndex));
+        // nothing arranged yet: only the number of windows counts
+        if (taken.every((z) => z < 0))
+            return others.length < zones;
+
+        return freeZones(layoutIndex, taken).length > 0;
+    }
+
+    // optional: the screen where a new window would open is full, so it goes to the next one
+    // that has room. Returns that screen, or the same one.
+    function screenWithRoom(client, screen) {
+        if (!screenOption("moveToOtherScreen") || !canAutoPlace(client) || !snapEnabled(layoutForScreen(screen)) || hasRoom(screen, client))
+            return screen;
+
+        const screens = Workspace.screens;
+        const start = screens.findIndex((s) => s.name === screen.name);
+        for (let i = 1; i < screens.length; i++) {
+            const other = screens[(start + i) % screens.length];
+            if (hasRoom(other, client)) {
+                Workspace.sendClientToScreen(client, other);
+                return other;
+            }
+        }
+        return screen;
+    }
+
+    // more windows on this screen than its layout can hold (with the automatic switch on, than
+    // the biggest layout it can switch to): only then the title bar button shows up
+    function overflows(client) {
+        const screen = client.output;
+        const windows = visibleWindows(screen, null).filter((c) => canAutoPlace(c) && !c.fullScreen);
+        let capacity = config.layouts[layoutForScreen(screen)].zones.length;
+        if (autoSwitchEnabled())
+            capacity = Math.max(capacity, config.layouts[layoutForCount(layoutForScreen(screen), windows.length)].zones.length);
+
+        return windows.length > capacity;
+    }
+
+    function nextScreen(screen) {
+        const screens = Workspace.screens;
+        return screens[(screens.findIndex((s) => s.name === screen.name) + 1) % screens.length];
+    }
+
+    // arrow of the title bar button: where the next screen is, as arranged in the system settings
+    function arrowFor(client) {
+        const from = client.output.geometry;
+        const to = nextScreen(client.output).geometry;
+        const x = (to.x + to.width / 2) - (from.x + from.width / 2);
+        const y = (to.y + to.height / 2) - (from.y + from.height / 2);
+        if (Math.abs(x) >= Math.abs(y))
+            return x < 0 ? "go-previous" : "go-next";
+
+        return y < 0 ? "go-up" : "go-down";
+    }
+
+    // the title bar button: same as dragging the window to the next screen
+    function sendToNextScreen(client) {
+        if (!client || Workspace.screens.length < 2)
+            return;
+
+        const from = client.output;
+        const next = nextScreen(from);
+        Workspace.sendClientToScreen(client, next);
+        client.zone = -1;
+        pendingDrops.push({"client": client, "zone": -1, "from": from.name});
+        dropTimer.restart();
+    }
+
     // a window has just been opened
     function autoPlace(client, onScreen) {
         if (!client || client.fullScreen)
             return;
 
-        const screen = onScreen || screenUnderCursor();
+        let screen = onScreen || screenUnderCursor();
+        // only for windows just opened or reopened, never for one moved by hand
+        if (!onScreen || client.restored)
+            screen = screenWithRoom(client, screen);
+
         if (!autoSwitchEnabled())
             restoreChosenLayout(screen);
 
@@ -1069,7 +1171,11 @@ Item {
                 if (client.zone != -1 && client.layout != -1) {
                     //check if fullscreen is enabled for layout or for zone
                     const layout = config.layouts[client.layout];
-                    const zone = layout.zones[client.zone];
+                    const zone = layout && layout.zones[client.zone];
+                    // never snapped, or the layout has changed since
+                    if (!zone)
+                        return;
+
                     Utils.log("Layout.fullscreen: " + layout.fullscreen + " Zone.fullscreen: " + zone.fullscreen);
                     if (layout.fullscreen == true || zone.fullscreen == true) {
                         const currentZones = repeaterLayout.itemAt(client.layout);
@@ -1241,8 +1347,15 @@ Item {
             matchZone(Workspace.stackingOrder[i]);
             connectSignals(Workspace.stackingOrder[i]);
         }
-        console.info("AutoZones Snap Layout: 1.1.0 caricata");
+        console.info("AutoZones Snap Layout: 1.2.0 caricata");
         Utils.log("Everything loaded successfully");
+    }
+
+    Components.ScreenButton {
+        isOn: () => screenOption("screenButton")
+        isNeeded: (client) => overflows(client)
+        arrow: (client) => arrowFor(client)
+        onPressed: (client) => sendToNextScreen(client)
     }
 
     PlasmaCore.Dialog {
