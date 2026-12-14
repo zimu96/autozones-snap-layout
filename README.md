@@ -18,6 +18,10 @@ Pictures made from the plugin's own components, with example layouts and windows
 |---|---|
 | ![General settings](media/5-settings-general.png) | ![Sticky windows settings](media/6-settings-sticky-windows.png) |
 
+Arrows on the title bar, here with two other screens:
+
+![Arrows on the title bar](media/7-title-bar-arrows.png)
+
 ## Features
 
 - **Zones and zone selector**: drag a window to the top of the screen, or over a zone indicator, to snap it.
@@ -28,14 +32,19 @@ Pictures made from the plugin's own components, with example layouts and windows
 - **Sticky resize**: windows that touch are resized together.
 - What happens to a window dropped by hand outside the zones is configurable.
 
+With two or more monitors (all off by default):
+
+- **Move when full**: when a screen has no room for a new window, a notice on its title bar says where it is about to go, with a 5 second countdown. Go at once, pick another screen, or keep it where it is.
+- **Arrows on the title bar**, one for each other screen: either only when this screen has no more room, or always. Windows that draw their own title bar do not get them (KDE's Meta+Shift+arrows works on those).
+
 The interface is in English and switches to Italian on an Italian system (settings translations are in `po/it.po`).
 
 ## Install
 
-Download `autozones-1.1.0.kwinscript` from the [latest release](https://github.com/zimu96/autozones-snap-layout/releases/latest), then:
+Download `autozones-1.2.0.kwinscript` from the [latest release](https://github.com/zimu96/autozones-snap-layout/releases/latest), then:
 
 ```bash
-kpackagetool6 --type=KWin/Script -i autozones-1.1.0.kwinscript
+kpackagetool6 --type=KWin/Script -i autozones-1.2.0.kwinscript
 ```
 
 Enable **AutoZones Snap Layout** in *System Settings → Window Management → KWin Scripts*.
