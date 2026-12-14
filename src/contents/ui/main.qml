@@ -679,6 +679,7 @@ Item {
             return Math.hypot(z.x + z.width / 2 - g.x - g.width / 2, z.y + z.height / 2 - g.y - g.height / 2);
         };
         const own = free.reduce((best, i) => distance(i) < distance(best) ? i : best);
+        makeRoom(others, taken, screen, layoutIndex, own);
         placeInZone(client, screen, layoutIndex, own);
         const rest = free.filter((i) => i !== own);
         others.forEach((c, i) => {
@@ -719,6 +720,7 @@ Item {
                     placeInZone(c, screen, layoutIndex, free.shift());
 
             });
+            makeRoom(others, taken, screen, layoutIndex, zoneIndex);
         } else if (fromName !== screen.name) {
             autoPlace(client, screen);
         } else {
@@ -947,6 +949,21 @@ Item {
     }
 
     // a window has just been opened
+    // a window counted in a zone but spreading over the one about to be used is put back in its own
+    function makeRoom(windows, taken, screen, layoutIndex, zoneIndex) {
+        const z = zoneGeometry(screen, layoutIndex, zoneIndex);
+        windows.forEach((c, i) => {
+            if (taken[i] < 0 || taken[i] === zoneIndex || !canAutoPlace(c) || c.fullScreen)
+                return;
+
+            const g = c.frameGeometry;
+            const over = Math.max(0, Math.min(g.x + g.width, z.x + z.width) - Math.max(g.x, z.x)) * Math.max(0, Math.min(g.y + g.height, z.y + z.height) - Math.max(g.y, z.y));
+            if (over > 0.1 * z.width * z.height)
+                placeInZone(c, screen, layoutIndex, taken[i]);
+
+        });
+    }
+
     function autoPlace(client, onScreen) {
         if (!client || client.fullScreen)
             return;
@@ -993,10 +1010,13 @@ Item {
             placeInZone(others[0], screen, layoutIndex, free.shift());
 
         const own = occupiedZone(client, screen, layoutIndex);
-        if (free.length > 0)
-            placeInZone(client, screen, layoutIndex, free.includes(own) ? own : free[0]);
-        else if (canCenter(client))
+        if (free.length > 0) {
+            const zone = free.includes(own) ? own : free[0];
+            makeRoom(others, taken, screen, layoutIndex, zone);
+            placeInZone(client, screen, layoutIndex, zone);
+        } else if (canCenter(client)) {
             centerOnScreen(client, screen);
+        }
     }
 
     // a window was closed, minimized or restored from maximized: rearrange what is left
