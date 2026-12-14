@@ -38,7 +38,7 @@ Item {
     }
 
     function label(entry) {
-        return I18n.tr("screen ", "monitor ") + entry.where;
+        return I18n.tr("Screen ", "Monitor ") + entry.where;
     }
 
     function refresh(elapsed) {
@@ -90,68 +90,58 @@ Item {
         height: box.implicitHeight
         title: "AutoZones move notice"
 
+        // one line: where and when, an arrow for each screen, stay here
         Rectangle {
             id: box
 
             anchors.fill: parent
-            implicitWidth: column.implicitWidth + 32
-            implicitHeight: column.implicitHeight + 24
-            radius: 10
+            implicitWidth: line.implicitWidth + 16
+            implicitHeight: line.implicitHeight + 8
+            radius: height / 2
             color: Kirigami.Theme.backgroundColor
             border.color: Kirigami.Theme.highlightColor
-            border.width: 2
+            border.width: 1
 
             HoverHandler {
                 id: hover
             }
 
-            Column {
-                id: column
+            Row {
+                id: line
 
                 anchors.centerIn: parent
-                spacing: 10
+                spacing: 4
 
-                Row {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    spacing: 8
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    color: Kirigami.Theme.textColor
+                    font.pixelSize: 12
+                    rightPadding: 4
+                    text: root.entries.length > 0 ? I18n.tr("To the screen ", "Vado sul monitor ") + root.entries[0].where + I18n.tr(" in ", " tra ") + Math.ceil(root.remaining / 1000) + " s" : ""
+                }
 
-                    Kirigami.Icon {
-                        width: 28
-                        height: 28
-                        source: root.entries.length > 0 ? root.entries[0].icon : ""
-                    }
+                Repeater {
+                    model: root.entries
 
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        color: Kirigami.Theme.textColor
-                        font.pixelSize: 16
-                        text: root.entries.length > 0 ? I18n.tr("Moving to the ", "Vado sul ") + root.label(root.entries[0]) + I18n.tr(" in ", " tra ") + Math.ceil(root.remaining / 1000) + " s" : ""
+                    PlasmaComponents.ToolButton {
+                        required property var modelData
+
+                        implicitWidth: 26
+                        implicitHeight: 26
+                        icon.name: modelData.icon
+                        display: PlasmaComponents.AbstractButton.IconOnly
+                        text: root.label(modelData)
+                        onClicked: root.go(modelData.screen)
                     }
                 }
 
-                Row {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    spacing: 8
-
-                    Repeater {
-                        model: root.entries
-
-                        PlasmaComponents.Button {
-                            required property var modelData
-                            required property int index
-
-                            icon.name: modelData.icon
-                            // one other screen: just "go now"; several: one button each
-                            text: root.entries.length === 1 ? I18n.tr("Go now", "Vai subito") : root.label(modelData)
-                            onClicked: root.go(modelData.screen)
-                        }
-                    }
-
-                    PlasmaComponents.Button {
-                        icon.name: "dialog-cancel"
-                        text: I18n.tr("Stay here", "Resta qui")
-                        onClicked: root.stay()
-                    }
+                PlasmaComponents.ToolButton {
+                    implicitWidth: 26
+                    implicitHeight: 26
+                    icon.name: "dialog-cancel"
+                    display: PlasmaComponents.AbstractButton.IconOnly
+                    text: I18n.tr("Stay here", "Resta qui")
+                    onClicked: root.stay()
                 }
             }
         }

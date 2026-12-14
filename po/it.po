@@ -258,6 +258,9 @@ msgstr "Se questo schermo è pieno, proponi di spostare le nuove finestre su un 
 msgid "Arrow buttons on the title bar to send the window to another screen, when this one has no more room"
 msgstr "Frecce sulla barra del titolo per mandare la finestra su un altro schermo, quando questo non ha più posto"
 
-msgid "The two options above work only with two or more monitors."
-msgstr "Le due opzioni qui sopra funzionano solo con due o più monitor."
+msgid "The three options above work only with two or more monitors."
+msgstr "Le tre opzioni qui sopra funzionano solo con due o più monitor."
 
+
+msgid "Arrow buttons always on the title bar, to move the window to another screen"
+msgstr "Frecce sempre sulla barra del titolo, per spostare la finestra su un altro schermo"

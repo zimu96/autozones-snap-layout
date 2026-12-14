@@ -1348,8 +1348,9 @@ Item {
     }
 
     Components.ScreenButton {
-        isOn: () => screenOption("screenButton")
-        isNeeded: (client) => overflows(client)
+        // two separate options: always there, or only when the screen has no more room
+        isOn: () => screenOption("screenButton") || screenOption("screenButtonAlways")
+        isNeeded: (client) => screenOption("screenButtonAlways") || overflows(client)
         targets: (client) => otherScreens(client.output)
         onPressed: (client, screen) => sendToScreen(client, screen)
     }

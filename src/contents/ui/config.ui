@@ -328,9 +328,16 @@
                       </widget>
                     </item>
                     <item>
+                      <widget class="QCheckBox" name="kcfg_screenButtonAlways">
+                        <property name="text">
+                          <string>Arrow buttons always on the title bar, to move the window to another screen</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
                       <widget class="QLabel" name="label_screens">
                         <property name="text">
-                          <string>The two options above work only with two or more monitors.</string>
+                          <string>The three options above work only with two or more monitors.</string>
                         </property>
                         <property name="wordWrap">
                           <bool>true</bool>
