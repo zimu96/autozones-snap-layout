@@ -371,6 +371,11 @@ Item {
         if (client.skipTaskbar)
             return false;
 
+        // KWin's own windows, with no program behind them: the arrow buttons and the move
+        // notice must not count as windows to arrange
+        if (!String(client.resourceClass) && client.pid <= 0)
+            return false;
+
         // read filter from config and check if the client's resource class matches the filter
         const filter = config.filterList.split(/\r?\n/);
         if (config.filterList.length > 0) {

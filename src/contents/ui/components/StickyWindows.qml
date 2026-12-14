@@ -105,6 +105,7 @@ Item {
             // filter invisible unaffected windows
             if (c == client) continue;  // eslint-disable-line eqeqeq
             if (c.specialWindow) continue;
+            if (!String(c.resourceClass) && c.pid <= 0) continue;  // the plugin's own buttons
             if (opts.ignoreNoncurrentDesktops && !onCurrentDesktop(c)) continue;
             if (c.output !== client.output) continue;
             if (opts.ignoreMinimized && c.minimized) continue;
