@@ -252,11 +252,11 @@ msgstr " <html><head/><body><p>Per impostare le scorciatoie di questo script</p>
 msgid "Track active layout per screen (only with two or more monitors)"
 msgstr "Un layout diverso per ogni schermo (solo con due o più monitor)"
 
-msgid "When this screen is full, open new windows on another one"
-msgstr "Se questo schermo è pieno, apri le nuove finestre su un altro"
+msgid "When this screen is full, offer to move new windows to another one (after a 5 second countdown)"
+msgstr "Se questo schermo è pieno, proponi di spostare le nuove finestre su un altro (dopo 5 secondi)"
 
-msgid "Button on the title bar to send the window to the other screen, when this one has no more room"
-msgstr "Bottone sulla barra del titolo per mandare la finestra sull'altro schermo, quando questo non ha più posto"
+msgid "Arrow buttons on the title bar to send the window to another screen, when this one has no more room"
+msgstr "Frecce sulla barra del titolo per mandare la finestra su un altro schermo, quando questo non ha più posto"
 
 msgid "The two options above work only with two or more monitors."
 msgstr "Le due opzioni qui sopra funzionano solo con due o più monitor."

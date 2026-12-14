@@ -316,14 +316,14 @@
                     <item>
                       <widget class="QCheckBox" name="kcfg_moveToOtherScreen">
                         <property name="text">
-                          <string>When this screen is full, open new windows on another one</string>
+                          <string>When this screen is full, offer to move new windows to another one (after a 5 second countdown)</string>
                         </property>
                       </widget>
                     </item>
                     <item>
                       <widget class="QCheckBox" name="kcfg_screenButton">
                         <property name="text">
-                          <string>Button on the title bar to send the window to the other screen, when this one has no more room</string>
+                          <string>Arrow buttons on the title bar to send the window to another screen, when this one has no more room</string>
                         </property>
                       </widget>
                     </item>

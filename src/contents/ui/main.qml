@@ -882,22 +882,35 @@ Item {
         return freeZones(layoutIndex, taken).length > 0;
     }
 
-    // optional: the screen where a new window would open is full, so it goes to the next one
-    // that has room. Returns that screen, or the same one.
-    function screenWithRoom(client, screen) {
-        if (!screenOption("moveToOtherScreen") || !canAutoPlace(client) || !snapEnabled(layoutForScreen(screen)) || hasRoom(screen, client))
-            return screen;
+    // the other screens, nearest first, each with where it is from this one (as arranged in the
+    // system settings)
+    function otherScreens(screen) {
+        const from = screen.geometry;
+        const list = Workspace.screens.filter((s) => s.name !== screen.name).map((other) => {
+            const to = other.geometry;
+            const x = (to.x + to.width / 2) - (from.x + from.width / 2);
+            const y = (to.y + to.height / 2) - (from.y + from.height / 2);
+            const side = Math.abs(x) >= Math.abs(y) ? (x < 0 ? "left" : "right") : (y < 0 ? "up" : "down");
+            return {"screen": other, "side": side, "distance": Math.hypot(x, y)};
+        }).sort((a, b) => a.distance - b.distance);
+        // a second screen on the same side gets a double arrow and is called "the far one"
+        const seen = {};
+        list.forEach((entry) => {
+            const far = seen[entry.side] === true;
+            seen[entry.side] = true;
+            entry.icon = {"left": ["go-previous", "go-first"], "right": ["go-next", "go-last"], "up": ["go-up", "go-top"], "down": ["go-down", "go-bottom"]}[entry.side][far ? 1 : 0];
+            const where = {"left": I18n.tr("on the left", "di sinistra"), "right": I18n.tr("on the right", "di destra"), "up": I18n.tr("above", "in alto"), "down": I18n.tr("below", "in basso")}[entry.side];
+            entry.where = far ? where + I18n.tr(" (far one)", " (quello lontano)") : where;
+        });
+        return list;
+    }
 
-        const screens = Workspace.screens;
-        const start = screens.findIndex((s) => s.name === screen.name);
-        for (let i = 1; i < screens.length; i++) {
-            const other = screens[(start + i) % screens.length];
-            if (hasRoom(other, client)) {
-                Workspace.sendClientToScreen(client, other);
-                return other;
-            }
-        }
-        return screen;
+    // optional: the screen is full, so which other screens could take this new window
+    function screensWithRoom(client, screen) {
+        if (!screenOption("moveToOtherScreen") || !canAutoPlace(client) || !snapEnabled(layoutForScreen(screen)) || hasRoom(screen, client))
+            return [];
+
+        return otherScreens(screen).filter((entry) => hasRoom(entry.screen, client));
     }
 
     // more windows on this screen than its layout can hold (with the automatic switch on, than
@@ -912,31 +925,13 @@ Item {
         return windows.length > capacity;
     }
 
-    function nextScreen(screen) {
-        const screens = Workspace.screens;
-        return screens[(screens.findIndex((s) => s.name === screen.name) + 1) % screens.length];
-    }
-
-    // arrow of the title bar button: where the next screen is, as arranged in the system settings
-    function arrowFor(client) {
-        const from = client.output.geometry;
-        const to = nextScreen(client.output).geometry;
-        const x = (to.x + to.width / 2) - (from.x + from.width / 2);
-        const y = (to.y + to.height / 2) - (from.y + from.height / 2);
-        if (Math.abs(x) >= Math.abs(y))
-            return x < 0 ? "go-previous" : "go-next";
-
-        return y < 0 ? "go-up" : "go-down";
-    }
-
-    // the title bar button: same as dragging the window to the next screen
-    function sendToNextScreen(client) {
-        if (!client || Workspace.screens.length < 2)
+    // title bar buttons and the notice: same as dragging the window to that screen
+    function sendToScreen(client, screen) {
+        if (!client || !screen)
             return;
 
         const from = client.output;
-        const next = nextScreen(from);
-        Workspace.sendClientToScreen(client, next);
+        Workspace.sendClientToScreen(client, screen);
         client.zone = -1;
         pendingDrops.push({"client": client, "zone": -1, "from": from.name});
         dropTimer.restart();
@@ -947,10 +942,11 @@ Item {
         if (!client || client.fullScreen)
             return;
 
-        let screen = onScreen || screenUnderCursor();
-        // only for windows just opened or reopened, never for one moved by hand
-        if (!onScreen || client.restored)
-            screen = screenWithRoom(client, screen);
+        const screen = onScreen || screenUnderCursor();
+        // only for windows just opened or reopened, never for one moved by hand. It opens here
+        // and a notice says where it is about to go
+        if ((!onScreen || client.restored) && screensWithRoom(client, screen).length > 0)
+            moveNotice.offer(client, screen);
 
         if (!autoSwitchEnabled())
             restoreChosenLayout(screen);
@@ -1354,8 +1350,15 @@ Item {
     Components.ScreenButton {
         isOn: () => screenOption("screenButton")
         isNeeded: (client) => overflows(client)
-        arrow: (client) => arrowFor(client)
-        onPressed: (client) => sendToNextScreen(client)
+        targets: (client) => otherScreens(client.output)
+        onPressed: (client, screen) => sendToScreen(client, screen)
+    }
+
+    Components.MoveNotice {
+        id: moveNotice
+
+        targets: (client, screen) => screensWithRoom(client, screen)
+        onChosen: (client, screen) => sendToScreen(client, screen)
     }
 
     PlasmaCore.Dialog {
