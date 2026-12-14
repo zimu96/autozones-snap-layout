@@ -931,9 +931,12 @@ Item {
             return;
 
         const from = client.output;
+        // forget the place it had here, or the size check would pull it back
+        client.target = null;
+        pendingSizes = pendingSizes.filter((c) => c !== client);
         Workspace.sendClientToScreen(client, screen);
         client.zone = -1;
-        pendingDrops.push({"client": client, "zone": -1, "from": from.name});
+        pendingDrops.push({"client": client, "zone": -1, "from": from.name, "to": screen.name, "tries": 0});
         dropTimer.restart();
     }
 
@@ -1234,6 +1237,14 @@ Item {
             pendingDrops = [];
             drops.forEach((drop) => {
                 try {
+                    // sent with a button: a program can take a while to get to the other screen,
+                    // and until then it still counts as being on the old one
+                    if (drop.to && drop.client && drop.client.output && drop.client.output.name !== drop.to && drop.tries < 12) {
+                        drop.tries++;
+                        pendingDrops.push(drop);
+                        dropTimer.restart();
+                        return;
+                    }
                     afterDrop(drop.client, drop.zone, drop.from);
                 } catch (error) {
                     console.error("AutoZones Snap Layout: drop failed:", error);
