@@ -735,9 +735,15 @@ Item {
         return !excluded.includes(client.resourceClass.toString().toLowerCase());
     }
 
+    // read from disk, so that "Apply" in the settings counts without reloading the script
+    function autoSnapOn() {
+        kwinrc.sync();
+        return String(kwinrc.value("autoSnapAllNew", "false")) === "true";
+    }
+
     function snapEnabled(layoutIndex) {
         // automatic snap: global setting and the per layout switch (layout editor)
-        return config.autoSnapAllNew && config.layouts[layoutIndex].autoSnap !== false;
+        return autoSnapOn() && config.layouts[layoutIndex].autoSnap !== false;
     }
 
     // zones from left to right, then top to bottom, without the ones already used
@@ -1745,7 +1751,7 @@ Item {
                 return;
             }
             // place the new window in a free zone, after its first geometry is settled
-            if ((config.autoSnapAllNew && canAutoPlace(client)) || canCenter(client)) {
+            if ((autoSnapOn() && canAutoPlace(client)) || canCenter(client)) {
                 pendingWindows.push(client);
                 autoPlaceTimer.restart();
                 return;
