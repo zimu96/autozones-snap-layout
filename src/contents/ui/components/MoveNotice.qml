@@ -16,6 +16,7 @@ Item {
     property var entries: []
     property string shown: ""
     property int remaining: 0
+    property int side: 26
     signal chosen(var client, var screen)
 
     function offer(newClient, screen) {
@@ -69,7 +70,10 @@ Item {
         }
         const g = c.frameGeometry;
         notice.x = Math.round(g.x + (g.width - notice.width) / 2);
-        notice.y = Math.round(g.y + 48);
+        // on the title bar, as tall as it; windows that draw their own get it just inside the top
+        const bar = c.clientGeometry.y - g.y;
+        side = bar >= 16 ? Math.min(bar - 4, 26) : 26;
+        notice.y = Math.round(bar >= 16 ? g.y + (bar - notice.height) / 2 : g.y + 4);
         notice.visible = true;
     }
 
@@ -96,7 +100,7 @@ Item {
 
             anchors.fill: parent
             implicitWidth: line.implicitWidth + 16
-            implicitHeight: line.implicitHeight + 8
+            implicitHeight: root.side + 2
             radius: height / 2
             color: Kirigami.Theme.backgroundColor
             border.color: Kirigami.Theme.highlightColor
@@ -126,8 +130,9 @@ Item {
                     PlasmaComponents.ToolButton {
                         required property var modelData
 
-                        implicitWidth: 26
-                        implicitHeight: 26
+                        implicitWidth: root.side
+                        implicitHeight: root.side
+                        padding: 2
                         icon.name: modelData.icon
                         display: PlasmaComponents.AbstractButton.IconOnly
                         text: root.label(modelData)
@@ -136,8 +141,9 @@ Item {
                 }
 
                 PlasmaComponents.ToolButton {
-                    implicitWidth: 26
-                    implicitHeight: 26
+                    implicitWidth: root.side
+                    implicitHeight: root.side
+                    padding: 2
                     icon.name: "dialog-cancel"
                     display: PlasmaComponents.AbstractButton.IconOnly
                     text: I18n.tr("Stay here", "Resta qui")
