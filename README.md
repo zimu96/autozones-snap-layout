@@ -37,6 +37,8 @@ With two or more monitors (all off by default):
 - **Move when full**: when a screen has no room for a new window, a notice on its title bar says where it is about to go, with a 5 second countdown. Go at once, pick another screen, or keep it where it is.
 - **Arrows on the title bar**, one for each other screen: either only when this screen has no more room, or always. Windows that draw their own title bar do not get them (KDE's Meta+Shift+arrows works on those).
 
+With automatic snapping turned on, a window that arrives on another screen takes its place in that screen's layout, and the window already there makes room for it. If that screen is full, or snapping is off, it is centred.
+
 The interface is in English and switches to Italian on an Italian system (settings translations are in `po/it.po`).
 
 ## Install
