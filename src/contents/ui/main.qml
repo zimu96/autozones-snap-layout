@@ -1,5 +1,6 @@
 import QtQuick
 import QtCore
+import Qt.labs.folderlistmodel
 import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents
@@ -399,6 +400,104 @@ Item {
                 return Workspace.screens[i];
         }
         return Workspace.activeScreen;
+    }
+
+    // ---- optional: a program opens on the screen it was started from ----
+    // Plasma starts every program as a systemd unit, and the unit file is written at that
+    // very moment. Its time, matched with where the mouse was then, gives the screen of the
+    // icon that was clicked, wherever the mouse has gone while the program was loading.
+
+    property var cursorTrail: []
+    property var launches: ({})
+
+    function trackCursor() {
+        const name = screenUnderCursor().name;
+        const last = cursorTrail[cursorTrail.length - 1];
+        if (last && last.screen === name)
+            return;
+
+        cursorTrail.push({"time": Date.now(), "screen": name});
+        if (cursorTrail.length > 200)
+            cursorTrail.shift();
+
+    }
+
+    function screenAt(time) {
+        for (let i = cursorTrail.length - 1; i >= 0; i--) {
+            if (cursorTrail[i].time <= time)
+                return cursorTrail[i].screen;
+
+        }
+        return "";
+    }
+
+    // "app-org.kde.dolphin@1a2b.service", "app-name-1234.scope" -> the program's id
+    function launchedId(unit) {
+        const name = unit.replace(/\\x([0-9a-f]{2})/gi, (m, code) => String.fromCharCode(parseInt(code, 16)));
+        return name.replace(/\.(service|scope)$/, "").replace(/^app-(flatpak-)?/, "").replace(/^dbus-:[0-9.]+-/, "").replace(/(@[^@]*|-[0-9]+)$/, "").toLowerCase();
+    }
+
+    // remembered here: the file is gone as soon as a second copy of a program hands over to
+    // the one already running
+    function readLaunches() {
+        const now = Date.now();
+        for (let i = 0; i < launchedUnits.count; i++) {
+            const unit = launchedUnits.get(i, "fileName");
+            const time = launchedUnits.get(i, "fileModified").getTime();
+            if (now - time < 60000 && !(launches[unit] && launches[unit].time === time))
+                launches[unit] = {"time": time, "id": launchedId(unit), "used": 0};
+
+        }
+        Object.keys(launches).forEach((unit) => {
+            if (now - launches[unit].time >= 60000)
+                delete launches[unit];
+
+        });
+    }
+
+    // the start of the program this window belongs to, or null
+    function launchOf(client) {
+        readLaunches();
+        const now = Date.now();
+        const ids = [String(client.desktopFileName), String(client.resourceClass), String(client.resourceName)].map((n) => n.toLowerCase()).filter((n) => n);
+        // one start serves the windows that open together, not the ones opened later by hand
+        const open = Object.keys(launches).filter((u) => !launches[u].used || now - launches[u].used < 3000).map((u) => Object.assign({"unit": u}, launches[u])).sort((a, b) => b.time - a.time);
+        const same = open.find((l) => ids.some((n) => n === l.id || l.id.endsWith("." + n) || n.endsWith("." + l.id)));
+        // the names do not always match: then only a start of a moment ago counts
+        const found = same || open.find((l) => l.unit.startsWith("app-") && now - l.time < 15000);
+        if (found && !launches[found.unit].used)
+            launches[found.unit].used = now;
+
+        return found || null;
+    }
+
+    function chooseLaunchScreen(client) {
+        if (!screenOption("openOnLaunchScreen") || !checkFilter(client) || client.transient || client.dialog || client.modal || !client.moveableAcrossScreens)
+            return;
+
+        const launch = launchOf(client);
+        const name = launch ? screenAt(launch.time) : "";
+        if (name) {
+            client.launchScreen = name;
+            goToLaunchScreen(client);
+        }
+    }
+
+    function goToLaunchScreen(client) {
+        const screen = Workspace.screens.find((s) => s.name === client.launchScreen);
+        if (screen && client.output.name !== screen.name)
+            Workspace.sendClientToScreen(client, screen);
+
+        return screen || null;
+    }
+
+    FolderListModel {
+        id: launchedUnits
+
+        folder: StandardPaths.writableLocation(StandardPaths.RuntimeLocation) + "/systemd/transient"
+        nameFilters: ["app-*", "dbus-*"]
+        showDirs: false
+        onCountChanged: readLaunches()
     }
 
     function layoutForScreen(screen) {
@@ -973,7 +1072,7 @@ Item {
         if (!client || client.fullScreen)
             return;
 
-        const screen = onScreen || screenUnderCursor();
+        const screen = onScreen || goToLaunchScreen(client) || screenUnderCursor();
         // only for windows just opened or reopened, never for one moved by hand. It opens here
         // and a notice says where it is about to go
         if ((!onScreen || client.restored) && screensWithRoom(client, screen).length > 0)
@@ -1322,6 +1421,8 @@ Item {
                     if (!client.minimized)
                         autoPlace(client, onScreen);
 
+                    // from now on it goes wherever the user puts it
+                    client.launchScreen = "";
                     client.restored = false;
 
                 } catch (error) {
@@ -1380,12 +1481,14 @@ Item {
         Core.registerQMLComponent("root", root);
         loadSettings();
         refreshClientArea();
+        trackCursor();
+        link(Workspace.cursorPosChanged, trackCursor);
         // match all clients to zones and connect signals
         for (let i = 0; i < Workspace.stackingOrder.length; i++) {
             matchZone(Workspace.stackingOrder[i]);
             connectSignals(Workspace.stackingOrder[i]);
         }
-        console.info("AutoZones Snap Layout: 1.2.0 caricata");
+        console.info("AutoZones Snap Layout: 1.3.0 caricata");
         Utils.log("Everything loaded successfully");
     }
 
@@ -1769,6 +1872,7 @@ Item {
 
         function onWindowAdded(client) {
             connectSignals(client);
+            chooseLaunchScreen(client);
             // check if client is in a zone application list
             const appZone = config.layouts[currentLayout].zones.findIndex((zone) => zone.applications && zone.applications.includes(client.resourceClass.toString()));
             if (appZone >= 0) {
@@ -1776,7 +1880,7 @@ Item {
                 return;
             }
             // place the new window in a free zone, after its first geometry is settled
-            if ((autoSnapOn() && canAutoPlace(client)) || canCenter(client)) {
+            if (client.launchScreen || (autoSnapOn() && canAutoPlace(client)) || canCenter(client)) {
                 pendingWindows.push(client);
                 autoPlaceTimer.restart();
                 return;

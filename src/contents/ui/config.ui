@@ -314,6 +314,13 @@
                       </widget>
                     </item>
                     <item>
+                      <widget class="QCheckBox" name="kcfg_openOnLaunchScreen">
+                        <property name="text">
+                          <string>Open programs on the screen they were started from, even if the mouse has moved away</string>
+                        </property>
+                      </widget>
+                    </item>
+                    <item>
                       <widget class="QCheckBox" name="kcfg_moveToOtherScreen">
                         <property name="text">
                           <string>When this screen is full, offer to move new windows to another one (after a 5 second countdown)</string>

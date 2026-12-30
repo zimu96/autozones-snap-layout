@@ -264,3 +264,6 @@ msgstr "Le tre opzioni qui sopra funzionano solo con due o più monitor."
 
 msgid "Arrow buttons always on the title bar, to move the window to another screen"
 msgstr "Frecce sempre sulla barra del titolo, per spostare la finestra su un altro schermo"
+
+msgid "Open programs on the screen they were started from, even if the mouse has moved away"
+msgstr "Apri i programmi nello schermo da cui li hai avviati, anche se il mouse si è spostato altrove"
