@@ -460,8 +460,9 @@ Item {
         readLaunches();
         const now = Date.now();
         const ids = [String(client.desktopFileName), String(client.resourceClass), String(client.resourceName)].map((n) => n.toLowerCase()).filter((n) => n);
-        // one start serves the windows that open together, not the ones opened later by hand
-        const open = Object.keys(launches).filter((u) => !launches[u].used || now - launches[u].used < 3000).map((u) => Object.assign({"unit": u}, launches[u])).sort((a, b) => b.time - a.time);
+        // one start serves the windows that open while the program loads (splash screen, then
+        // the real window), not the ones opened later by hand
+        const open = Object.keys(launches).filter((u) => !launches[u].used || now - launches[u].used < 3000 || now - launches[u].time < 20000).map((u) => Object.assign({"unit": u}, launches[u])).sort((a, b) => b.time - a.time);
         const same = open.find((l) => ids.some((n) => n === l.id || l.id.endsWith("." + n) || n.endsWith("." + l.id)));
         // the names do not always match: then only a start of a moment ago counts
         const found = same || open.find((l) => l.unit.startsWith("app-") && now - l.time < 15000);
@@ -477,7 +478,11 @@ Item {
 
         const launch = launchOf(client);
         const name = launch ? screenAt(launch.time) : "";
+        console.info("AutoZones Snap Layout: finestra " + client.resourceClass + ", avvio " + (launch ? launch.unit : "non trovato") + ", schermo di avvio " + (name || "sconosciuto") + ", mouse ora su " + screenUnderCursor().name);
         if (name) {
+            // some programs put themselves back where they were last time, just after opening
+            client.holdScreen = name;
+            client.holdUntil = Date.now() + 3000;
             client.launchScreen = name;
             goToLaunchScreen(client);
         }
@@ -489,6 +494,17 @@ Item {
             Workspace.sendClientToScreen(client, screen);
 
         return screen || null;
+    }
+
+    function keepOnLaunchScreen(client) {
+        if (!client.holdScreen || Date.now() > client.holdUntil || client.move || client.output.name === client.holdScreen)
+            return;
+
+        client.launchScreen = client.holdScreen;
+        if (!pendingWindows.includes(client))
+            pendingWindows.push(client);
+
+        autoPlaceTimer.restart();
     }
 
     FolderListModel {
@@ -1043,6 +1059,9 @@ Item {
             return;
 
         const from = client.output;
+        // chosen by the user: no longer held on the screen it was started from
+        client.holdScreen = "";
+        client.launchScreen = "";
         // forget the place it had here, or the size check would pull it back
         client.target = null;
         pendingSizes = pendingSizes.filter((c) => c !== client);
@@ -1202,6 +1221,7 @@ Item {
 
     function connectSignals(client) {
         function onInteractiveMoveResizeStarted() {
+            client.holdScreen = "";
             client.startScreen = client.output.name;
             client.startMaximized = isMaximized(client, client.output);
             client.startCursor = Qt.point(Workspace.cursorPos.x, Workspace.cursorPos.y);
@@ -1328,6 +1348,7 @@ Item {
         link(client.interactiveMoveResizeStepped, onInteractiveMoveResizeStepped);
         link(client.interactiveMoveResizeFinished, onInteractiveMoveResizeFinished);
         link(client.fullScreenChanged, onFullScreenChanged);
+        link(client.outputChanged, () => keepOnLaunchScreen(client));
         link(client.minimizedChanged, () => {
             if (!client.normalWindow)
                 return;
