@@ -52,6 +52,8 @@ kpackagetool6 --type=KWin/Script -i autozones-1.3.0.kwinscript
 
 Enable **AutoZones Snap Layout** in *System Settings → Window Management → KWin Scripts*.
 
+To update from an older version, run the same command with `-u` in place of `-i`, then log out and back in: KWin keeps the old code in memory until then.
+
 Disable other tiling, snapping or centring scripts first, so they do not move the same windows.
 
 ## Layout editor
